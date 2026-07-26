@@ -72,7 +72,7 @@ export default function HeroSection() {
   const bg = 'hsl(var(--background))';
 
   return (
-    <section className="relative overflow-hidden" style={{ backgroundColor: 'hsl(var(--background))', color: textColor }}>
+    <section className="relative overflow-x-clip" style={{ backgroundColor: 'hsl(var(--background))', color: textColor }}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto pt-32 pb-20">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -104,7 +104,7 @@ export default function HeroSection() {
               </p>
 
               {/* CTA + SOCIAL */}
-              <div className="flex items-center gap-6 pt-4">
+              <div className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4">
 
                 <motion.a
                   href="#about"
@@ -112,7 +112,7 @@ export default function HeroSection() {
                   whileTap={{ scale: 0.95 }}
                   onHoverStart={() => setIsTimelineHovered(true)}
                   onHoverEnd={() => setIsTimelineHovered(false)}
-                  className="px-6 py-3 rounded-full font-medium transition-colors flex items-center gap-2"
+                  className="px-6 py-3 rounded-full font-medium transition-colors flex items-center gap-2 whitespace-nowrap"
                   style={{ backgroundColor: buttonBg, color: bg }}
                 >
                   <motion.div
