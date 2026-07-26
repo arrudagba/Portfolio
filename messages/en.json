@@ -1,0 +1,187 @@
+{
+    "Header": {
+        "home": "Home",
+        "about": "About Me",
+        "skills": "Skills",
+        "projects": "Projects",
+        "resume": "Resume",
+        "blog": "Blog"
+    },
+    "Hero": {
+        "hello": "Hello, I'm ",
+        "description": "I'm a Software Engineer and Cybersecurity enthusiast, currently completing a degree in Computer Science. I'm based in Brazil and specialize in ",
+        "fullstack": "Full-stack Development",
+        "and": " and ",
+        "appsec": "Application Security",
+        "timeline": "Timeline",
+        "scrollDown": "Scroll Down",
+        "stats": {
+            "years": "Years of experience",
+            "projects": "Completed Projects",
+            "skills": "Technical Skills",
+            "satisfaction": "Client Satisfaction"
+        }
+    },
+    "About": {
+        "title": "About Me",
+        "desc1": "My name is Gabriel Arruda (aka <link>arrudagba</link>), I’m 21 years old, based in <accent>Rio de Janeiro, Brazil</accent>. I have <accent>2+ years</accent> of experience as a <accent>Full‑stack Developer</accent>, <accent>UI/UX Designer</accent> and <accent>Pentester</accent>.",
+        "desc2": "I’m currently pursuing a degree in <bold>Computer Science</bold> in PUC-Rio and focus on building secure, well‑structured applications that balance performance, usability, and security.",
+        "desc3": "My main stack includes <accent>React, Next.js, Express</accent>, and backend tools like <bold>Actix</bold> and <bold>FastAPI</bold>. I also have hands‑on experience in <bold>cybersecurity</bold> and Red Team operations.",
+        "desc4": "I work at the intersection of software engineering and security — from designing interfaces and APIs to hardening systems, reviewing code, and exploring vulnerabilities — always aiming for practical, reliable solutions rather than overengineered ones.",
+        "discoverBtn": "Discover More",
+        "timelineTitle": "My Timeline",
+        "imageAlt": "Gabriel Arruda Profile"
+    },
+    "Timeline": {
+        "workTab": "Work",
+        "educationTab": "Education",
+        "present": "Present",
+        "vizoPeriod": "Sep 2025 - Present",
+        "vizoRole": "Junior Full-stack Developer",
+        "freelancePeriod": "Nov 2023 - Present",
+        "freelanceRole": "Freelance Software Developer",
+        "pucPeriod": "Mar 2023 - Present",
+        "pucRole": "BSc in Computer Science",
+        "pucBullets": [
+            "Founded CASCO, the university's first cybersecurity club",
+            "Participated in various CTF competitions, including Hack The Box University CTF 2024"
+        ]
+    },
+    "Skills": {
+        "overviewTitle": "Skill",
+        "overviewAccent": "Overview",
+        "overviewDesc": "Technologies, tools, and foundations I work with on a daily basis",
+        "categories": {
+            "frontend": {
+                "title": "Frontend",
+                "desc": "Building responsive and dynamic user interfaces."
+            },
+            "backend": {
+                "title": "Backend",
+                "desc": "Creating robust APIs and server-side applications."
+            },
+            "database": {
+                "title": "Database",
+                "desc": "Managing and designing efficient data storage solutions."
+            },
+            "devops": {
+                "title": "DevOps",
+                "desc": "Deployment, CI/CD, and server management."
+            },
+            "tools": {
+                "title": "Tools",
+                "desc": "Design, coding, and productivity tools."
+            },
+            "languages": {
+                "title": "Programming Languages",
+                "desc": "Core programming languages used for systems, backend, and frontend development."
+            }
+        },
+        "human": {
+            "teamwork": "Teamwork",
+            "curiosity": "Curiosity",
+            "creativity": "Creativity",
+            "analytical": "Analytical\nThinking",
+            "problem": "Problem\nSolving",
+            "adaptability": "Adaptability",
+            "branding": "Branding"
+        },
+        "chartsTitle": "Skill Level Charts",
+        "techTitle": "Technical & Dev Skills",
+        "humanTitle": "Human & Creative Skills"
+    },
+    "Projects": {
+        "titleSelected": "Selected",
+        "titleAccent": "Projects",
+        "subtitle": "Here's a curated selection showcasing my expertise and the achieved results",
+        "liveDemo": "Live Demo",
+        "viewMore": "View more projects",
+        "items": {
+            "convertkiller": {
+                "title": "ConvertKiller - File Conversion & Compression Tool",
+                "description": "Private, open-source file converter running entirely in the browser via WebAssembly"
+            },
+            "portfolio": {
+                "title": "Portfolio",
+                "description": "My personal portfolio website showcasing my projects, skills, and experience as a Full-stack Developer and UI/UX Designer"
+            },
+            "casco": {
+                "title": "CASCO's Website",
+                "description": "Official website for CASCO, the university's first cybersecurity club, featuring event information, resources, and community engagement"
+            },
+            "urlshortener": {
+                "title": "URL Shortener - Scalable Link Management Service",
+                "description": "URL Shortener is a scalable and efficient link-shortening service built with Rust (Actix Web) for the backend, Next.js for the frontend, and Supabase (PostgreSQL) as the database"
+            }
+        }
+    },
+    "ProjectsPage": {
+        "titleAll": "All",
+        "titleAccent": "Projects",
+        "subtitle": "Browse all my projects and filter by the skills and languages used in each one",
+        "filterLabel": "Filter by technology",
+        "all": "All",
+        "clear": "Clear filters",
+        "noResults": "No projects found with the selected technologies.",
+        "backHome": "Back to Home"
+    },
+    "Blog": {
+        "welcome": "Welcome to my blog!",
+        "noPosts": "No posts found.",
+        "postNotFound": "Post not found.",
+        "error": "Error",
+        "backHome": "Back to home"
+    },
+    "NotFound": {
+        "title": "Page Not Found",
+        "description": "Oops! The page you're looking for doesn't exist. It might have been moved or deleted.",
+        "backHome": "Back to Home",
+        "contact": "Contact Us",
+        "quickLinks": "Quick Links:",
+        "about": "About",
+        "projects": "Projects",
+        "blog": "Blog",
+        "contactLink": "Contact"
+    },
+    "FAQ": {
+        "badge": "FAQS",
+        "title": "Have Questions?",
+        "items": [
+            {
+                "question": "What technologies do you specialize in?",
+                "answer": "I specialize in full-stack development with React, Next.js, and TypeScript on the frontend, and Node.js with Express or Rust with Actix Web on the backend. I also work extensively with PostgreSQL, Docker, and cloud platforms like AWS and Vercel. My focus is building secure, scalable applications with clean architecture."
+            },
+            {
+                "question": "What is your approach to security?",
+                "answer": "Security is at the core of everything I build. With experience in pentesting and Red Team operations, I apply defensive programming practices, implement proper authentication/authorization, validate inputs rigorously, and design systems that are resilient against common vulnerabilities. I believe in security by design, not as an afterthought."
+            },
+            {
+                "question": "What's your experience with UI/UX design?",
+                "answer": "I have 2+ years of experience designing user interfaces with a focus on usability and accessibility. I use tools like Figma for prototyping and design systems, and I implement responsive, modern interfaces using Tailwind CSS and Framer Motion. I believe good design is invisible—it just works."
+            },
+            {
+                "question": "Are you available for collaboration?",
+                "answer": "Yes! I'm open to collaborating on full-stack projects, security audits, or open-source initiatives. Whether it's building a new product from scratch, hardening existing systems, or contributing to meaningful FOSS projects, I'm always interested in working on challenging problems with passionate people."
+            }
+        ]
+    },
+    "CTA": {
+        "available": "Available for work",
+        "title": "Let's build something<br>amazing</br> together.",
+        "subtitle": "Ready to create secure, scalable solutions? Let's collaborate and make your vision a reality.",
+        "contact": "Contact Me",
+        "stats": {
+            "satisfactionRate": "100%",
+            "satisfaction": "Client Satisfaction",
+            "supportRate": "24/7",
+            "support": "Support Available",
+            "deliveryRate": "Fast",
+            "delivery": "Delivery Time"
+        }
+    },
+    "Footer": {
+        "title": "Gabriel Arruda",
+        "role": "Full-stack Developer",
+        "copyright": "Copyright © 2025 Gabriel Arruda"
+    }
+}

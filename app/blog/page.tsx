@@ -8,6 +8,7 @@ import { Clock, Tag, Pencil, Sun, Moon, Github, Linkedin, Mail, ArrowLeft } from
 import { FaMastodon } from 'react-icons/fa';
 import React from "react";
 import { useTheme } from '../context/ThemeContext';
+import { useTranslations } from 'next-intl';
 
 interface Post {
   slug: string;
@@ -26,6 +27,7 @@ const fadeTopDown = {
 export default function BlogPage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const { theme, toggleTheme } = useTheme();
+  const t = useTranslations('Blog');
 
   useEffect(() => {
     async function fetchPosts() {
@@ -47,7 +49,7 @@ export default function BlogPage() {
     >
       <div className="absolute top-0 left-0 p-4 flex items-center gap-4 z-50">
         <div>
-          <Link href="/" aria-label="Voltar para home" className="flex items-center gap-2 hover:opacity-70 transition-opacity">
+          <Link href="/" aria-label={t('backHome')} className="flex items-center gap-2 hover:opacity-70 transition-opacity">
             <ArrowLeft className="w-6 h-6" style={{ color: theme === 'dark' ? '#fff' : '#000' }} />
           </Link>
         </div>
@@ -139,7 +141,7 @@ export default function BlogPage() {
         className="text-lg md:text-2xl justify-center pt-4 font-bold"
         style={{ color: theme === 'dark' ? '#fff' : '#000' }}
       >
-        Welcome to my blog!
+        {t('welcome')}
       </h1>
 
       <div 
@@ -201,7 +203,7 @@ export default function BlogPage() {
                 className="text-center"
                 style={{ color: theme === 'dark' ? '#9ca3af' : '#374151' }}
               >
-                No posts found.
+                {t('noPosts')}
               </p>
             )}
           </ul>

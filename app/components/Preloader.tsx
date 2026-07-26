@@ -1,15 +1,17 @@
 "use client";
 
-// Forced rebuild
 import { motion, AnimatePresence } from "framer-motion";
 import { useLoading } from "../context/LoadingContext";
 import { useEffect, useState } from "react";
 import { useTheme } from "../context/ThemeContext";
 import { usePathname } from "next/navigation";
 
+const MIN_DISPLAY_MS = 1000;
+
 export default function Preloader() {
-    const { isLoading, setIsLoading } = useLoading();
+    const { isLoading, setIsLoading, setShowContent } = useLoading();
     const [show, setShow] = useState(true);
+    const [minTimeDone, setMinTimeDone] = useState(false);
     const { theme } = useTheme();
     const pathname = usePathname();
 
@@ -17,22 +19,29 @@ export default function Preloader() {
 
     useEffect(() => {
         setMounted(true);
+        const timer = setTimeout(() => setMinTimeDone(true), MIN_DISPLAY_MS);
+        return () => clearTimeout(timer);
     }, []);
 
     // Auto-dismiss on non-root pages
     useEffect(() => {
         if (pathname !== '/') {
             setIsLoading(false);
+            setMinTimeDone(true);
         }
     }, [pathname, setIsLoading]);
 
+    // Preloader only leaves after assets loaded AND minimum display time elapsed
+    const done = !isLoading && minTimeDone;
+
     useEffect(() => {
-        if (!isLoading) {
-            // Delay removing the component to allow exit animation
-            const timer = setTimeout(() => setShow(false), 1000);
+        if (done) {
+            // Release content animations as the overlay starts fading out
+            setShowContent(true);
+            const timer = setTimeout(() => setShow(false), 800);
             return () => clearTimeout(timer);
         }
-    }, [isLoading]);
+    }, [done, setShowContent]);
 
     const bgColor = theme === 'light' ? 'bg-[#F0F2F5]' : 'bg-black';
     const strokeColor = theme === 'light' ? '#83C5D8' : '#47D7FF';
@@ -42,10 +51,10 @@ export default function Preloader() {
 
     return (
         <AnimatePresence mode="wait">
-            {(isLoading || show) && (
+            {(!done || show) && (
                 <motion.div
                     initial={{ opacity: 1 }}
-                    animate={{ opacity: isLoading ? 1 : 0 }}
+                    animate={{ opacity: done ? 0 : 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.8, ease: "easeInOut" }}
                     className={`fixed inset-0 z-[9999] flex items-center justify-center ${bgColor}`}

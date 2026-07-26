@@ -4,8 +4,10 @@ import { motion } from "framer-motion";
 import Lottie from "lottie-react";
 import Link from "next/link";
 import error404Animation from "../public/404 error.json";
+import { useTranslations } from "next-intl";
 
 export default function NotFound() {
+  const t = useTranslations('NotFound');
   return (
     <div 
       className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden"
@@ -41,13 +43,13 @@ export default function NotFound() {
               className="text-4xl lg:text-6xl font-bold mb-4"
               style={{ color: 'hsl(var(--text))' }}
             >
-              Page Not Found
+              {t('title')}
             </h1>
             <p 
               className="text-lg lg:text-xl mb-8 max-w-xl mx-auto"
               style={{ color: 'hsl(var(--text-secondary))' }}
             >
-              Oops! The page you're looking for doesn't exist. It might have been moved or deleted.
+              {t('description')}
             </p>
 
             {/* Action Buttons */}
@@ -61,7 +63,7 @@ export default function NotFound() {
                   className="inline-flex items-center gap-2 bg-[#47D7FF] hover:bg-[#20B8E8] px-8 py-3 rounded-full font-medium transition-colors"
                   style={{ color: 'hsl(var(--background))' }}
                 >
-                  Back to Home
+                  {t('backHome')}
                 </Link>
               </motion.div>
 
@@ -74,7 +76,7 @@ export default function NotFound() {
                   className="inline-flex items-center gap-2 border-2 border-[#47D7FF] hover:bg-[#47D7FF]/10 px-8 py-3 rounded-full font-medium transition-colors"
                   style={{ color: 'hsl(var(--text))' }}
                 >
-                  Contact Us
+                  {t('contact')}
                 </Link>
               </motion.div>
             </div>
@@ -91,7 +93,7 @@ export default function NotFound() {
               className="text-sm mb-4"
               style={{ color: 'hsl(var(--text-secondary))' }}
             >
-              Quick Links:
+              {t('quickLinks')}
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
               <Link 
@@ -99,28 +101,28 @@ export default function NotFound() {
                 className="hover:text-[#47D7FF] transition-colors"
                 style={{ color: 'hsl(var(--text-secondary))' }}
               >
-                About
+                {t('about')}
               </Link>
               <Link 
                 href="/#projects" 
                 className="hover:text-[#47D7FF] transition-colors"
                 style={{ color: 'hsl(var(--text-secondary))' }}
               >
-                Projects
+                {t('projects')}
               </Link>
               <Link 
                 href="/blog" 
                 className="hover:text-[#47D7FF] transition-colors"
                 style={{ color: 'hsl(var(--text-secondary))' }}
               >
-                Blog
+                {t('blog')}
               </Link>
               <Link 
                 href="/#contact" 
                 className="hover:text-[#47D7FF] transition-colors"
                 style={{ color: 'hsl(var(--text-secondary))' }}
               >
-                Contact
+                {t('contactLink')}
               </Link>
             </div>
           </motion.div>

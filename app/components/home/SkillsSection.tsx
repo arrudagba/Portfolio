@@ -2,16 +2,17 @@
 
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
-import { 
+import {
   Code, Server, Users, Eye,
   Sparkles, Target,
   Lightbulb, ArrowRight, Award
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 import {
   SiHtml5,
-  SiCss3,
+  SiCss,
   SiJavascript,
   SiTypescript,
   SiReact,
@@ -46,19 +47,18 @@ import {
   SiActix,
   SiGraphql,
   SiBun,
-  SiVuedotjs    
+  SiVuedotjs
 } from "react-icons/si";
 
 import { LiaAws } from "react-icons/lia";
-import { VscVscode, VscAzure} from "react-icons/vsc";
+import { VscVscode, VscAzure } from "react-icons/vsc";
 import { IconType } from "react-icons";
 
 
 type AnyIcon = LucideIcon | IconType;
 
 interface SkillCategory {
-  title: string;
-  description: string;
+  id: string;
   icon: AnyIcon;
   items: { name: string; icon: AnyIcon }[];
 }
@@ -72,12 +72,11 @@ interface Skill {
 
 const skillCategories: SkillCategory[] = [
   {
-    title: "Frontend",
-    description: "Building responsive and dynamic user interfaces.",
+    id: "frontend",
     icon: SiReact,
     items: [
       { name: "HTML5", icon: SiHtml5 },
-      { name: "CSS3", icon: SiCss3 },
+      { name: "CSS3", icon: SiCss },
       { name: "JavaScript", icon: SiJavascript },
       { name: "TypeScript", icon: SiTypescript },
       { name: "React.js", icon: SiReact },
@@ -89,8 +88,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Backend",
-    description: "Creating robust APIs and server-side applications.",
+    id: "backend",
     icon: SiNodedotjs,
     items: [
       { name: "Node.js", icon: SiNodedotjs },
@@ -104,8 +102,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Database",
-    description: "Managing and designing efficient data storage solutions.",
+    id: "database",
     icon: SiPostgresql,
     items: [
       { name: "MongoDB", icon: SiMongodb },
@@ -117,8 +114,7 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "DevOps",
-    description: "Deployment, CI/CD, and server management.",
+    id: "devops",
     icon: SiGit,
     items: [
       { name: "Git", icon: SiGit },
@@ -133,9 +129,8 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Tools",
-    description: "Design, coding, and productivity tools.",
-    icon:  VscVscode,
+    id: "tools",
+    icon: VscVscode,
     items: [
       { name: "Figma", icon: SiFigma },
       { name: "VS Code", icon: VscVscode },
@@ -145,17 +140,16 @@ const skillCategories: SkillCategory[] = [
     ],
   },
   {
-    title: "Programming Languages",
-    description: "Core programming languages used for systems, backend, and frontend development.",
+    id: "languages",
     icon: Code,
     items: [
-        { name: "Rust", icon: SiRust },
-        { name: "Python", icon: SiPython },
-        { name: "JavaScript", icon: SiJavascript },
-        { name: "TypeScript", icon: SiTypescript },
-        { name: "C", icon: SiC },
+      { name: "Rust", icon: SiRust },
+      { name: "Python", icon: SiPython },
+      { name: "JavaScript", icon: SiJavascript },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "C", icon: SiC },
     ],
-    },
+  },
 ];
 
 
@@ -179,17 +173,18 @@ const technicalSkills: Skill[] = [
   { name: "MongoDB", value: 60, icon: SiMongodb },
 ];
 
-const humanSkills: Skill[] = [
-  { name: 'Teamwork', value: 100, icon: Users },
-  { name: 'Curiosity', value: 100, icon: Eye },
-  { name: 'Creativity', value: 90, icon: Sparkles },
-  { name: 'Analytical\nThinking', value: 80, icon: Target },
-  { name: 'Problem\nSolving', value: 100, icon: Lightbulb },
-  { name: 'Adaptability', value: 90, icon: ArrowRight },
-  { name: 'Branding', value: 75, icon: Award },
+const humanSkills = [
+  { id: 'teamwork', value: 100, icon: Users },
+  { id: 'curiosity', value: 100, icon: Eye },
+  { id: 'creativity', value: 90, icon: Sparkles },
+  { id: 'analytical', value: 80, icon: Target },
+  { id: 'problem', value: 100, icon: Lightbulb },
+  { id: 'adaptability', value: 90, icon: ArrowRight },
+  { id: 'branding', value: 75, icon: Award },
 ];
 
 function SkillsOverview() {
+  const t = useTranslations('Skills');
   return (
     <div className="mb-16 sm:mb-20 lg:mb-28">
       <motion.div
@@ -202,13 +197,13 @@ function SkillsOverview() {
           className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3"
           style={{ color: "hsl(var(--text))" }}
         >
-          Skill <span className="text-transparent bg-clip-text bg-gradient-to-r from-[hsl(var(--primary))] via-[hsl(var(--primary-dark))] to-[hsl(var(--accent))]">Overview</span>
+          {t('overviewTitle')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[hsl(var(--primary))] via-[hsl(var(--primary-dark))] to-[hsl(var(--accent))]">{t('overviewAccent')}</span>
         </h3>
         <p
           className="max-w-2xl mx-auto text-base sm:text-lg"
           style={{ color: "hsl(var(--text-secondary))" }}
         >
-          Technologies, tools, and foundations I work with on a daily basis
+          {t('overviewDesc')}
         </p>
       </motion.div>
 
@@ -218,7 +213,7 @@ function SkillsOverview() {
 
           return (
             <motion.div
-              key={category.title}
+              key={category.id}
               initial={{ opacity: 0, y: 40 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -255,35 +250,35 @@ function SkillsOverview() {
                       className="text-lg sm:text-xl font-semibold"
                       style={{ color: "hsl(var(--text))" }}
                     >
-                      {category.title}{" "}
+                      {t(`categories.${category.id}.title` as any)}{" "}
                     </h4>
                     <p
                       className="text-sm sm:text-base mt-1"
                       style={{ color: "hsl(var(--text-secondary))" }}
                     >
-                      {category.description}
+                      {t(`categories.${category.id}.desc` as any)}
                     </p>
                   </div>
                 </div>
 
                 {/* Badges */}
                 <div className="flex flex-wrap gap-2 mt-4">
-                    {category.items.map(({ name, icon: ItemIcon }) => (
-                        <span
-                        key={name}
-                        className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm border"
-                        style={{
-                            backgroundColor: "hsl(var(--background) / 0.6)",
-                            color: "hsl(var(--text-secondary))",
-                            borderColor: "hsl(var(--primary) / 0.3)",
-                        }}
-                        >
-                        <ItemIcon className="w-3.5 h-3.5" />
-                        {name}
-                        </span>
-                    ))}
+                  {category.items.map(({ name, icon: ItemIcon }) => (
+                    <span
+                      key={name}
+                      className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm border"
+                      style={{
+                        backgroundColor: "hsl(var(--background) / 0.6)",
+                        color: "hsl(var(--text-secondary))",
+                        borderColor: "hsl(var(--primary) / 0.3)",
+                      }}
+                    >
+                      <ItemIcon className="w-3.5 h-3.5" />
+                      {name}
+                    </span>
+                  ))}
                 </div>
-                </div>
+              </div>
             </motion.div>
           );
         })}
@@ -324,7 +319,7 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
 
     const dpr = window.devicePixelRatio || 1;
     const rect = canvas.getBoundingClientRect();
-    
+
     canvas.width = rect.width * dpr;
     canvas.height = rect.height * dpr;
     ctx.scale(dpr, dpr);
@@ -334,8 +329,8 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
     const baseRadius = Math.min(centerX, centerY);
     const radius =
       baseRadius < 180 ? baseRadius * 0.48 :
-      baseRadius < 260 ? baseRadius * 0.52 :
-      baseRadius * 0.55;
+        baseRadius < 260 ? baseRadius * 0.52 :
+          baseRadius * 0.55;
     const numSkills = skills.length;
 
     // Clear canvas
@@ -361,7 +356,7 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
       const angle = (Math.PI * 2 * i) / numSkills - Math.PI / 2;
       const x = centerX + Math.cos(angle) * radius;
       const y = centerY + Math.sin(angle) * radius;
-      
+
       ctx.beginPath();
       ctx.moveTo(centerX, centerY);
       ctx.lineTo(x, y);
@@ -379,7 +374,7 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
       const value = skill.value / 100;
       const x = centerX + Math.cos(angle) * radius * value;
       const y = centerY + Math.sin(angle) * radius * value;
-      
+
       if (i === 0) {
         ctx.moveTo(x, y);
       } else {
@@ -398,22 +393,22 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
     const centerX = containerSize.width / 2;
     const centerY = containerSize.height / 2;
     const radius = Math.min(centerX, centerY) * 0.55;
-    
+
     // Responsive label offset based on screen size
     const size = containerSize.width;
 
     const labelOffset =
       size < 320 ? 26 :
-      size < 380 ? 32 :
-      size < 450 ? 38 :
-      44;
+        size < 380 ? 32 :
+          size < 450 ? 38 :
+            44;
 
     const labelRadius = radius + labelOffset;
 
     // Round to 2 decimal places to ensure consistent server/client rendering
     const left = Math.round((centerX + Math.cos(angle) * labelRadius) * 100) / 100;
     const top = Math.round((centerY + Math.sin(angle) * labelRadius) * 100) / 100;
-    
+
     return {
       left: `${left}px`,
       top: `${top}px`,
@@ -429,8 +424,8 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
       <h3 className="text-xl sm:text-2xl lg:text-3xl font-bold mb-6 sm:mb-8 text-center px-2" style={{ color: 'hsl(var(--text))' }}>
         {title}
       </h3>
-      <div 
-        ref={containerRef} 
+      <div
+        ref={containerRef}
         className="relative w-full aspect-square max-w-[450px] mx-auto"
         style={{ maxHeight: '450px' }}
       >
@@ -473,58 +468,59 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
 }
 
 export default function SkillsSection() {
+  const t = useTranslations('Skills');
   return (
     <section className="relative py-12 overflow-hidden" id="skills" style={{ backgroundColor: 'hsl(var(--background))' }}>
-      
+
       {/* Content Container */}
       <div className="container mx-auto px-4 sm:px-6 lg:px-12">
         <div className="max-w-7xl mx-auto">
 
-        {/* Skills Overview */}
-        <SkillsOverview />
+          {/* Skills Overview */}
+          <SkillsOverview />
 
-        {/* Skills Charts Title */}
-        <div className="mb-8 sm:mb-10 lg:mb-12">
-          <h2
-            className="text-2xl sm:text-3xl lg:text-4xl font-normal"
-            style={{ color: 'hsl(var(--text))', display: 'inline-block', paddingBottom: '0.25rem', borderBottom: '3px solid hsl(var(--primary))' }}
-          >
-            Skill Level Charts
-          </h2>
-        </div>
+          {/* Skills Charts Title */}
+          <div className="mb-8 sm:mb-10 lg:mb-12">
+            <h2
+              className="text-2xl sm:text-3xl lg:text-4xl font-normal"
+              style={{ color: 'hsl(var(--text))', display: 'inline-block', paddingBottom: '0.25rem', borderBottom: '3px solid hsl(var(--primary))' }}
+            >
+              {t('chartsTitle')}
+            </h2>
+          </div>
 
-        {/* Skills Charts Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16">
-          
-          {/* Technical & Dev Skills */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="relative backdrop-blur-sm border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 overflow-hidden"
-          >
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, hsl(var(--primary-dark) / 0.2), hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.2))' }} />
-            <div className="relative z-10">
-              <RadarChart skills={technicalSkills} title="Technical & Dev Skills" />
-            </div>
-          </motion.div>
+          {/* Skills Charts Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-16">
 
-          {/* Human & Creative Skills */}
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-            className="relative backdrop-blur-sm border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 overflow-hidden"
-          >
-            <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, hsl(var(--primary-dark) / 0.2), hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.2))' }} />
-            <div className="relative z-10">
-              <RadarChart skills={humanSkills} title="Human & Creative Skills" />
-            </div>
-          </motion.div>
+            {/* Technical & Dev Skills */}
+            <motion.div
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.2 }}
+              className="relative backdrop-blur-sm border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 overflow-hidden"
+            >
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, hsl(var(--primary-dark) / 0.2), hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.2))' }} />
+              <div className="relative z-10">
+                <RadarChart skills={technicalSkills} title={t('techTitle')} />
+              </div>
+            </motion.div>
 
-        </div>
+            {/* Human & Creative Skills */}
+            <motion.div
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.3 }}
+              className="relative backdrop-blur-sm border border-white/10 rounded-2xl sm:rounded-3xl p-4 sm:p-6 md:p-8 lg:p-10 overflow-hidden"
+            >
+              <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, hsl(var(--primary-dark) / 0.2), hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.2))' }} />
+              <div className="relative z-10">
+                <RadarChart skills={humanSkills.map(s => ({ name: t(`human.${s.id}` as any), value: s.value, icon: s.icon }))} title={t('humanTitle')} />
+              </div>
+            </motion.div>
+
+          </div>
         </div>
       </div>
     </section>

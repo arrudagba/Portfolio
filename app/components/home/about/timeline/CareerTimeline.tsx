@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { Globe } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 type TimelineItem = {
   company: string;
@@ -14,43 +15,38 @@ type TimelineItem = {
   projects?: { name: string; url: string }[];
 };
 
-const workData: TimelineItem[] = [
-  {
-    company: "Vizo.dev",
-    role: "Junior Full-stack Developer",
-    period: "Sep 2025 - Present",
-    logo: "/assets/work/vizo_logo.png",
-    link: "https://www.vizo.dev",
-    bullets: [
-      "Developed",
-    ],
-  },
-  {
-    company: "Freelance Path",
-    role: "Freelance Software Developer",
-    period: "Nov 2023 - Present",
-    logo: "/assets/work/my_logo.png",
-    link: "",
-    projects: [{ name: "CASCO Website", url: "https://casco.inf.puc-rio.br" }],
-  },
-];
-
-const educationData: TimelineItem[] = [
-  {
-    company: "Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio)",
-    role: "BSc in Computer Science",
-    period: "Mar 2023 - Present",
-    logo: "/assets/education/puc_logo.png",
-    link: "https://www.puc-rio.br/",
-    bullets: [
-      "Founded CASCO, the university's first cybersecurity club",
-      "Participated in various CTF competitions, including Hack The Box University CTF 2024",
-    ],
-  },
-];
-
 export default function CareerTimeline() {
   const [tab, setTab] = useState<"work" | "education">("work");
+  const t = useTranslations('Timeline');
+
+  const workData: TimelineItem[] = [
+    {
+      company: "Vizo.dev",
+      role: t("vizoRole"),
+      period: t("vizoPeriod"),
+      logo: "/assets/work/vizo_logo.png",
+      link: "https://www.vizo.dev",
+    },
+    {
+      company: "Freelance Path",
+      role: t("freelanceRole"),
+      period: t("freelancePeriod"),
+      logo: "/assets/work/my_logo.png",
+      link: "",
+      projects: [{ name: "CASCO Website", url: "https://casco.inf.puc-rio.br" }],
+    },
+  ];
+
+  const educationData: TimelineItem[] = [
+    {
+      company: "Pontifícia Universidade Católica do Rio de Janeiro (PUC-Rio)",
+      role: t("pucRole"),
+      period: t("pucPeriod"),
+      logo: "/assets/education/puc_logo.png",
+      link: "https://www.puc-rio.br/",
+      bullets: t.raw("pucBullets"),
+    },
+  ];
 
   const data = tab === "work" ? workData : educationData;
 
@@ -63,12 +59,12 @@ export default function CareerTimeline() {
           background: "hsl(var(--surface))",
         }}
       >
-        {(["work", "education"] as const).map((t) => {
-          const active = tab === t;
+        {(["work", "education"] as const).map((tabType) => {
+          const active = tab === tabType;
           return (
             <button
-              key={t}
-              onClick={() => setTab(t)}
+              key={tabType}
+              onClick={() => setTab(tabType)}
               className="py-2 rounded-md text-sm font-medium transition-all"
               style={{
                 background: active ? "hsl(var(--background))" : "transparent",
@@ -77,7 +73,7 @@ export default function CareerTimeline() {
                   : "hsl(var(--text-secondary))",
               }}
             >
-              {t === "work" ? "Work" : "Education"}
+              {t(tabType === "work" ? "workTab" : "educationTab")}
             </button>
           );
         })}

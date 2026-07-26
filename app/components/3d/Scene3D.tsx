@@ -64,7 +64,8 @@ export default function Scene3D() {
       <Canvas
         camera={{ position: [0, 5, 5], fov: 50 }}
         style={{ background: 'transparent' }}
-        gl={{ antialias: true, alpha: true }}
+        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
+        dpr={[1, 2]}
       >
         <ambientLight intensity={0.3} />
         {/* Luz principal adaptada ao tema */}

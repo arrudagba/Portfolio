@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Sparkles } from "lucide-react";
 import { useTheme } from "@/app/context/ThemeContext";
+import { useTranslations } from "next-intl";
 import dynamic from 'next/dynamic';
 
 // Lazy load LightRays with no SSR
@@ -13,7 +14,8 @@ const LightRays = dynamic(() => import('../../../components/LightRays'), {
 
 export default function CTASection() {
   const { theme } = useTheme();
-  
+  const t = useTranslations('CTA');
+
   const titleColor = theme === 'light' ? 'hsl(var(--title))' : 'hsl(var(--text))';
   const specialColor = 'hsl(var(--primary))';
   const buttonBg = theme === 'light' ? '#83C5D8' : '#47D7FF';
@@ -29,7 +31,7 @@ export default function CTASection() {
         <div className="max-w-7xl mx-auto relative">
           {/* LightRays - Only in dark mode */}
           {theme === 'dark' && (
-            <div 
+            <div
               className="absolute inset-0 pointer-events-none z-20 overflow-hidden rounded-3xl"
               style={{
                 maskImage: 'linear-gradient(to right, transparent, black 5%, black 95%, transparent)',
@@ -52,7 +54,7 @@ export default function CTASection() {
           )}
 
           {/* Grid background - Both themes */}
-          <div 
+          <div
             className="absolute inset-0 pointer-events-none rounded-3xl overflow-hidden"
             style={{
               backgroundImage: `linear-gradient(${textSecondary} 1px, transparent 1px), linear-gradient(90deg, ${textSecondary} 1px, transparent 1px)`,
@@ -76,11 +78,11 @@ export default function CTASection() {
                   whileInView={{ opacity: 1, scale: 1 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.2 }}
-                  className="inline-flex items-center gap-2 backdrop-blur-sm border rounded-full px-6 py-2 mb-8" 
+                  className="inline-flex items-center gap-2 backdrop-blur-sm border rounded-full px-6 py-2 mb-8"
                   style={{ backgroundColor: surface, borderColor: surface }}
                 >
                   <Sparkles className="w-4 h-4" style={{ color: specialColor }} />
-                  <span className="font-medium" style={{ color: textColor }}>Available for work</span>
+                  <span className="font-medium" style={{ color: textColor }}>{t('available')}</span>
                 </motion.div>
 
                 <motion.h2
@@ -88,10 +90,12 @@ export default function CTASection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.3 }}
-                  className="text-4xl lg:text-6xl font-bold mb-6 leading-tight" 
+                  className="text-4xl lg:text-6xl font-bold mb-6 leading-tight"
                   style={{ color: titleColor }}
                 >
-                  Let&apos;s build something<br />amazing together.
+                  {t.rich('title', {
+                    br: () => <br />
+                  })}
                 </motion.h2>
 
                 <motion.p
@@ -99,10 +103,10 @@ export default function CTASection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.4 }}
-                  className="text-lg lg:text-xl mb-10 max-w-2xl mx-auto" 
+                  className="text-lg lg:text-xl mb-10 max-w-2xl mx-auto"
                   style={{ color: textSecondary }}
                 >
-                  Ready to create secure, scalable solutions? Let&apos;s collaborate and make your vision a reality.
+                  {t('subtitle')}
                 </motion.p>
 
                 <motion.div
@@ -118,7 +122,7 @@ export default function CTASection() {
                     className="inline-flex items-center gap-3 px-10 py-4 rounded-full font-semibold text-lg shadow-2xl transition-all"
                     style={{ backgroundColor: buttonBg, color: buttonText }}
                   >
-                    Contact Me
+                    {t('contact')}
                     <ArrowRight className="w-5 h-5" />
                   </motion.a>
                 </motion.div>
@@ -131,18 +135,18 @@ export default function CTASection() {
                   className="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto"
                 >
                   <div className="text-center">
-                    <div className="text-3xl font-bold mb-2" style={{ color: textColor }}>100%</div>
-                    <div className="text-sm" style={{ color: textSecondary }}>Client Satisfaction</div>
+                    <div className="text-3xl font-bold mb-2" style={{ color: textColor }}>{t('stats.satisfactionRate')}</div>
+                    <div className="text-sm" style={{ color: textSecondary }}>{t('stats.satisfaction')}</div>
                   </div>
-                  
+
                   <div className="text-center">
-                    <div className="text-3xl font-bold mb-2" style={{ color: textColor }}>24/7</div>
-                    <div className="text-sm" style={{ color: textSecondary }}>Support Available</div>
+                    <div className="text-3xl font-bold mb-2" style={{ color: textColor }}>{t('stats.supportRate')}</div>
+                    <div className="text-sm" style={{ color: textSecondary }}>{t('stats.support')}</div>
                   </div>
-                  
+
                   <div className="text-center">
-                    <div className="text-3xl font-bold mb-2" style={{ color: textColor }}>Fast</div>
-                    <div className="text-sm" style={{ color: textSecondary }}>Delivery Time</div>
+                    <div className="text-3xl font-bold mb-2" style={{ color: textColor }}>{t('stats.deliveryRate')}</div>
+                    <div className="text-sm" style={{ color: textSecondary }}>{t('stats.delivery')}</div>
                   </div>
                 </motion.div>
               </motion.div>

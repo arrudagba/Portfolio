@@ -1,0 +1,187 @@
+{
+    "Header": {
+        "home": "Início",
+        "about": "Sobre Mim",
+        "skills": "Habilidades",
+        "projects": "Projetos",
+        "resume": "Currículo",
+        "blog": "Blog"
+    },
+    "Hero": {
+        "hello": "Olá, eu sou ",
+        "description": "Sou Engenheiro de Software e entusiasta de Segurança Cibernética, atualmente concluindo a graduação em Ciência da Computação. Moro no Brasil e me especializo em ",
+        "fullstack": "Desenvolvimento Full-stack",
+        "and": " e ",
+        "appsec": "Segurança de Aplicações",
+        "timeline": "Trajetória",
+        "scrollDown": "Rolar para baixo",
+        "stats": {
+            "years": "Anos de experiência",
+            "projects": "Projetos Concluídos",
+            "skills": "Habilidades Técnicas",
+            "satisfaction": "Satisfação dos clientes"
+        }
+    },
+    "About": {
+        "title": "Sobre Mim",
+        "desc1": "Meu nome é Gabriel Arruda (aka <link>arrudagba</link>), tenho 21 anos e moro no <accent>Rio de Janeiro, Brasil</accent>. Tenho <accent>+2 anos</accent> de experiência como <accent>Desenvolvedor Full-stack</accent>, <accent>UI/UX Designer</accent> e <accent>Pentester</accent>.",
+        "desc2": "Atualmente estou cursando graduação em <bold>Ciência da Computação</bold> na PUC-Rio e meu foco é construir aplicações seguras e bem estruturadas que equilibrem usabilidade, segurança e desempenho.",
+        "desc3": "Minha stack principal inclui <accent>React, Next.js, Node.js</accent>, e ferramentas de backend como <bold>Actix</bold> e <bold>FastAPI</bold>. Também tenho experiência prática em <bold>segurança cibernética</bold> e operações de Red Team.",
+        "desc4": "Trabalho na interseção entre engenharia de software e segurança — desde o design de interfaces e APIs até o fortalecimento de sistemas, revisão de código e exploração de vulnerabilidades — sempre buscando soluções práticas e confiáveis em vez de engenharia excessiva.",
+        "discoverBtn": "Descubra Mais",
+        "timelineTitle": "Minha Trajetória",
+        "imageAlt": "Perfil de Gabriel Arruda"
+    },
+    "Timeline": {
+        "workTab": "Trabalho",
+        "educationTab": "Educação",
+        "present": "Presente",
+        "vizoPeriod": "Set 2025 - Presente",
+        "vizoRole": "Desenvolvedor Full-stack Junior",
+        "freelancePeriod": "Nov 2023 - Presente",
+        "freelanceRole": "Desenvolvedor de Software Freelance",
+        "pucPeriod": "Mar 2023 - Presente",
+        "pucRole": "Bacharelado em Ciência da Computação",
+        "pucBullets": [
+            "Fundador da CASCO, e primeira equipe de competição de segurança cibernética da PUC-Rio",
+            "Participei de várias competições CTF, incluindo Hack The Box University CTF 2024"
+        ]
+    },
+    "Skills": {
+        "overviewTitle": "Visão Geral",
+        "overviewAccent": "Habilidades",
+        "overviewDesc": "Tecnologias, ferramentas e fundações que utilizo no dia a dia",
+        "categories": {
+            "frontend": {
+                "title": "Frontend",
+                "desc": "Construção de interfaces de usuário responsivas e dinâmicas."
+            },
+            "backend": {
+                "title": "Backend",
+                "desc": "Criação de APIs robustas e aplicações server-side."
+            },
+            "database": {
+                "title": "Banco de Dados",
+                "desc": "Gerenciamento e design de soluções eficientes de armazenamento."
+            },
+            "devops": {
+                "title": "DevOps",
+                "desc": "Deploy, CI/CD e gerenciamento de servidores."
+            },
+            "tools": {
+                "title": "Ferramentas",
+                "desc": "Ferramentas de design, código e produtividade."
+            },
+            "languages": {
+                "title": "Linguagens de Prog.",
+                "desc": "Linguagens de programação essenciais usadas para sistemas, backend e frontend."
+            }
+        },
+        "human": {
+            "teamwork": "Trabalho em\nEquipe",
+            "curiosity": "Curiosidade",
+            "creativity": "Criatividade",
+            "analytical": "Pensamento\nAnalítico",
+            "problem": "Resolução de\nProblemas",
+            "adaptability": "Adaptabilidade",
+            "branding": "Branding"
+        },
+        "chartsTitle": "Gráficos de Nível",
+        "techTitle": "Habilidades Técnicas & Dev",
+        "humanTitle": "Habilidades Humanas & Criativas"
+    },
+    "Projects": {
+        "titleSelected": "Projetos",
+        "titleAccent": "Selecionados",
+        "subtitle": "Aqui está uma seleção curada que demonstra minha experiência e os resultados alcançados",
+        "liveDemo": "Demonstração Ao Vivo",
+        "viewMore": "Ver mais projetos",
+        "items": {
+            "convertkiller": {
+                "title": "ConvertKiller - Conversor & Compressor de Arquivos",
+                "description": "Conversor de arquivos privado e de código aberto executado inteiramente no navegador via WebAssembly"
+            },
+            "portfolio": {
+                "title": "Portfólio",
+                "description": "Meu site de portfólio pessoal apresentando meus projetos, habilidades e experiência como Desenvolvedor Full-stack e UI/UX Designer"
+            },
+            "casco": {
+                "title": "Site do CASCO",
+                "description": "Site oficial do CASCO, o primeiro clube de segurança cibernética da universidade, apresentando informações sobre eventos, recursos e engajamento da comunidade"
+            },
+            "urlshortener": {
+                "title": "URL Shortener - Serviço Escalável de Encurtador de Links",
+                "description": "URL Shortener é um serviço escalável e eficiente de encurtamento de links construído com Rust (Actix Web) para o backend, Next.js para o frontend e Supabase (PostgreSQL) como banco de dados"
+            }
+        }
+    },
+    "ProjectsPage": {
+        "titleAll": "Todos os",
+        "titleAccent": "Projetos",
+        "subtitle": "Explore todos os meus projetos e filtre pelas skills e linguagens usadas em cada um",
+        "filterLabel": "Filtrar por tecnologia",
+        "all": "Todos",
+        "clear": "Limpar filtros",
+        "noResults": "Nenhum projeto encontrado com as tecnologias selecionadas.",
+        "backHome": "Voltar ao Início"
+    },
+    "Blog": {
+        "welcome": "Bem-vindo ao meu blog!",
+        "noPosts": "Nenhum post encontrado.",
+        "postNotFound": "Post não encontrado.",
+        "error": "Erro",
+        "backHome": "Voltar para o início"
+    },
+    "NotFound": {
+        "title": "Página Não Encontrada",
+        "description": "Ops! A página que você procura não existe. Ela pode ter sido movida ou excluída.",
+        "backHome": "Voltar ao Início",
+        "contact": "Fale Conosco",
+        "quickLinks": "Links Rápidos:",
+        "about": "Sobre",
+        "projects": "Projetos",
+        "blog": "Blog",
+        "contactLink": "Contato"
+    },
+    "FAQ": {
+        "badge": "PERGUNTAS FREQUENTES",
+        "title": "Tem Alguma Dúvida?",
+        "items": [
+            {
+                "question": "Em quais tecnologias você se especializa?",
+                "answer": "Me especializo em desenvolvimento full-stack com React, Next.js e TypeScript no frontend, e Node.js com Express ou Rust com Actix Web no backend. Também trabalho extensivamente com PostgreSQL, Docker e plataformas de nuvem como AWS e Vercel. Meu foco é construir aplicações seguras e escaláveis com arquitetura limpa."
+            },
+            {
+                "question": "Qual é a sua abordagem para segurança?",
+                "answer": "A segurança está no centro de tudo que construo. Com experiência em pentesting e operações de Red Team, aplico práticas de programação defensiva, implemento autenticação/autorização adequadas, valido entradas rigorosamente e projeto sistemas que são resilientes contra vulnerabilidades comuns. Acredito na segurança desde o design, não como uma reflexão tardia."
+            },
+            {
+                "question": "Qual é a sua experiência com design UI/UX?",
+                "answer": "Tenho +2 anos de experiência projetando interfaces de usuário com foco em usabilidade e acessibilidade. Uso ferramentas como Figma para prototipagem e design systems, e implemento interfaces responsivas e modernas usando Tailwind CSS e Framer Motion. Acredito que um bom design é invisível—ele simplesmente funciona."
+            },
+            {
+                "question": "Você está disponível para colaboração?",
+                "answer": "Sim! Estou aberto a colaborar em projetos full-stack, auditorias de segurança ou iniciativas de código aberto. Seja construindo um novo produto do zero, fortalecendo sistemas existentes ou contribuindo para projetos FOSS significativos, estou sempre interessado em trabalhar em problemas desafiadores com pessoas apaixonados."
+            }
+        ]
+    },
+    "CTA": {
+        "available": "Disponível para trabalho",
+        "title": "Vamos construir algo<br>incrível</br> juntos.",
+        "subtitle": "Pronto para criar soluções seguras e escaláveis? Vamos colaborar e tornar a sua visão realidade.",
+        "contact": "Fale Comigo",
+        "stats": {
+            "satisfactionRate": "100%",
+            "satisfaction": "Satisfação dos Clientes",
+            "supportRate": "24/7",
+            "support": "Suporte Disponível",
+            "deliveryRate": "Rápido",
+            "delivery": "Tempo de Entrega"
+        }
+    },
+    "Footer": {
+        "title": "Gabriel Arruda",
+        "role": "Desenvolvedor Full-stack",
+        "copyright": "Copyright © 2025 Gabriel Arruda"
+    }
+}

@@ -8,6 +8,7 @@ import { useTheme } from "@/app/context/ThemeContext";
 import CountUp from "react-countup";
 import dynamic from 'next/dynamic';
 import scrolldownAnimation from "../../../public/scrolldown.json";
+import { useTranslations } from "next-intl";
 
 const Scene3D = dynamic(() => import("../3d/Scene3D"), {
   ssr: false,
@@ -17,14 +18,14 @@ const Scene3D = dynamic(() => import("../3d/Scene3D"), {
 const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 
-function Stat({ value, label, suffix = "" }: { value: number; label: string; suffix?: string }) {
+function Stat({ value, label, suffix = "", start }: { value: number; label: string; suffix?: string; start: boolean }) {
   return (
     <div className="flex items-center justify-center gap-3">
       <span
         className="text-5xl font-extrabold"
         style={{ fontFamily: "JetBrains Mono, monospace" }}
       >
-        <CountUp end={value} duration={4} suffix={suffix} />
+        {start ? <CountUp end={value} duration={4} suffix={suffix} /> : <span>0{suffix}</span>}
       </span>
       <span className="text-sm text-gray-400 text-left leading-tight max-w-[100px]">{label}</span>
     </div>
@@ -37,7 +38,7 @@ import { useLoading } from "@/app/context/LoadingContext";
 export default function HeroSection() {
   const [isTimelineHovered, setIsTimelineHovered] = useState(false);
   const [isDesktop, setIsDesktop] = useState(false);
-  const { setIsLoading } = useLoading();
+  const { setIsLoading, showContent } = useLoading();
 
   useEffect(() => {
     // Only load 3D scene on desktop devices
@@ -58,6 +59,7 @@ export default function HeroSection() {
   }, [setIsLoading]);
 
   const { theme } = useTheme();
+  const t = useTranslations('Hero');
   // Color variables
   const titleColor = theme === 'light' ? 'hsl(var(--title))' : 'hsl(var(--text))';
   const specialColor = 'hsl(var(--primary))';
@@ -78,13 +80,13 @@ export default function HeroSection() {
             {/* LEFT */}
             <motion.div
               initial={{ opacity: 0, x: -40 }}
-              animate={{ opacity: 1, x: 0 }}
+              animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: -40 }}
               transition={{ duration: 0.8 }}
               className="space-y-6"
             >
 
               <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-                <span style={{ color: textColor }}>Hello, I'm </span>
+                <span style={{ color: textColor }}>{t('hello')}</span>
                 <span
                   className="bg-gradient-to-r text-transparent bg-clip-text"
                   style={{
@@ -98,9 +100,7 @@ export default function HeroSection() {
               </h1>
 
               <p className="max-w-xl leading-relaxed" style={{ color: textSecondary }}>
-                I'm a Software Engineer and Cybersecurity enthusiast, currently
-                completing a degree in Computer Science. I'm based in Brazil and
-                specialize in <span className="font-semibold" style={{ color: specialColor }}>Full-stack Development</span> and <span className="font-semibold" style={{ color: specialColor }}>Application Security</span>.
+                {t('description')}<span className="font-semibold" style={{ color: specialColor }}>{t('fullstack')}</span>{t('and')}<span className="font-semibold" style={{ color: specialColor }}>{t('appsec')}</span>.
               </p>
 
               {/* CTA + SOCIAL */}
@@ -128,7 +128,7 @@ export default function HeroSection() {
                   >
                     <Briefcase className="w-4 h-4" />
                   </motion.div>
-                  Timeline
+                  {t('timeline')}
                 </motion.a>
 
 
@@ -182,7 +182,7 @@ export default function HeroSection() {
             {/* RIGHT */}
             <motion.div
               initial={{ opacity: 0, x: 40 }}
-              animate={{ opacity: 1, x: 0 }}
+              animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
               transition={{ duration: 0.8, delay: 0.2 }}
               className="hidden lg:flex flex-col items-center justify-center relative"
             >
@@ -235,7 +235,7 @@ export default function HeroSection() {
                     color: theme === 'light' ? linkColor : specialColor
                   }}
                 >
-                  Scroll Down
+                  {t('scrollDown')}
                 </span>
                 <motion.div
                   initial={{ opacity: 0 }}
@@ -251,10 +251,10 @@ export default function HeroSection() {
 
           {/* STATS */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 mt-[50px]">
-            <Stat value={2} suffix="+" label="Years of experience" />
-            <Stat value={7} label="Completed Projects" />
-            <Stat value={20} suffix="+" label="Technical Skills" />
-            <Stat value={100} suffix="%" label="Client Satisfaction" />
+            <Stat value={2} suffix="+" label={t('stats.years')} start={showContent} />
+            <Stat value={7} label={t('stats.projects')} start={showContent} />
+            <Stat value={20} suffix="+" label={t('stats.skills')} start={showContent} />
+            <Stat value={100} suffix="%" label={t('stats.satisfaction')} start={showContent} />
           </div>
         </div>
       </div>

@@ -3,33 +3,35 @@
 import { Github, Linkedin, Mail } from "lucide-react";
 import { FaMastodon } from "react-icons/fa";
 import { useTheme } from "@/app/context/ThemeContext";
+import { useTranslations } from "next-intl";
 
 export default function Footer() {
   const { theme } = useTheme();
-  
+  const t = useTranslations('Footer');
+
   return (
     <footer className="pb-12" style={{ backgroundColor: 'hsl(var(--background))', color: 'hsl(var(--text))' }}>
       {/* Linha separadora acima do footer */}
       <div className="border-t mb-12" style={{ borderColor: 'hsl(var(--text-secondary) / 0.2)' }}></div>
-      
+
       <div className="px-4 sm:px-6 lg:px-12">
         <div className="grid md:grid-cols-2 gap-8 items-center">
-          
+
           {/* Left - Logo & Name */}
           <div className="flex items-center gap-3">
-            <img 
-              src={theme === 'dark' ? '/logo-bright.svg' : '/logo-dark.svg'} 
-              alt="GA Logo" 
+            <img
+              src={theme === 'dark' ? '/logo-bright.svg' : '/logo-dark.svg'}
+              alt="GA Logo"
               className="h-8 w-auto"
             />
             <div>
               <div className="text-2xl font-bold mb-1">
                 <span className="bg-gradient-to-r text-transparent bg-clip-text" style={{ backgroundImage: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--accent)))' }}>
-                  Gabriel Arruda
+                  {t('title')}
                 </span>
               </div>
               <p className="text-sm" style={{ color: 'hsl(var(--text-secondary))' }}>
-                Full-stack Developer
+                {t('role')}
               </p>
             </div>
           </div>
@@ -83,7 +85,7 @@ export default function Footer() {
 
         {/* Bottom - Copyright & Settings */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-sm" style={{ color: 'hsl(var(--text-secondary))' }}>
-          <p>Copyright © 2025 Gabriel Arruda</p>
+          <p>{t('copyright')}</p>
         </div>
       </div>
     </footer>

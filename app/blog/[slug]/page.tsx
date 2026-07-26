@@ -7,6 +7,7 @@ import { FaMastodon } from 'react-icons/fa';
 import { motion } from "framer-motion";
 import { FadeLoader } from 'react-spinners';
 import UtterancesComments from '../../components/Utterance/Comments';
+import { useTranslations } from 'next-intl';
 
 interface PostData {
   slug: string;
@@ -29,6 +30,7 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const { theme, toggleTheme } = useTheme();
+  const t = useTranslations('Blog');
 
   useEffect(() => {
     async function fetchPost() {
@@ -54,11 +56,11 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
   }
 
   if (error) {
-    return (<main className="flex flex-col items-center min-h-[calc(100vh-3rem)] justify-center"><h2 className="dark:text-[#A5A5A5] text-black text-2xl">Error: {error}</h2></main>);
+    return (<main className="flex flex-col items-center min-h-[calc(100vh-3rem)] justify-center"><h2 className="dark:text-[#A5A5A5] text-black text-2xl">{t('error')}: {error}</h2></main>);
   }
 
   if (!post) {
-    return (<main className="flex flex-col items-center min-h-[calc(100vh-3rem)] justify-center"><h2 className="dark:text-[#A5A5A5] text-black text-2xl">Post not found.</h2></main>);
+    return (<main className="flex flex-col items-center min-h-[calc(100vh-3rem)] justify-center"><h2 className="dark:text-[#A5A5A5] text-black text-2xl">{t('postNotFound')}</h2></main>);
   }
 
   return (

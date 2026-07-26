@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from './context/ThemeContext';
 import { JetBrains_Mono, Montserrat, Roboto } from 'next/font/google';
+import { NextIntlClientProvider } from 'next-intl';
+import { getMessages, getLocale } from 'next-intl/server';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -32,20 +34,25 @@ export const metadata: Metadata = {
 import { LoadingProvider } from './context/LoadingContext';
 import Preloader from './components/Preloader';
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const locale = await getLocale();
+  const messages = await getMessages();
+
   return (
-    <html lang="pt-BR" className={`${jetbrainsMono.variable} ${montserrat.variable} ${roboto.variable}`}>
+    <html lang={locale} className={`${jetbrainsMono.variable} ${montserrat.variable} ${roboto.variable}`}>
       <body style={{ margin: 0, padding: 0 }}>
-        <ThemeProvider>
-          <LoadingProvider>
-            <Preloader />
-            {children}
-          </LoadingProvider>
-        </ThemeProvider>
+        <NextIntlClientProvider messages={messages}>
+          <ThemeProvider>
+            <LoadingProvider>
+              <Preloader />
+              {children}
+            </LoadingProvider>
+          </ThemeProvider>
+        </NextIntlClientProvider>
       </body>
     </html>
   );
