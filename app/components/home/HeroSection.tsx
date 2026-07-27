@@ -247,12 +247,18 @@ export default function HeroSection() {
           </div>
 
           {/* STATS */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-8 lg:gap-12 mt-[50px]">
+          <motion.div
+            data-reveal
+            initial={{ opacity: 0, y: 40 }}
+            animate={showContent ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-8 lg:gap-12 mt-[50px]"
+          >
             <Stat value={2} suffix="+" label={t('stats.years')} start={showContent} />
             <Stat value={7} label={t('stats.projects')} start={showContent} />
             <Stat value={20} suffix="+" label={t('stats.skills')} start={showContent} />
             <Stat value={100} suffix="%" label={t('stats.satisfaction')} start={showContent} />
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>
