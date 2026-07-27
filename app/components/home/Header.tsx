@@ -211,6 +211,7 @@ export default function Header() {
   return (
     <>
       <motion.header
+        data-reveal
         initial={{ y: -100 }}
         animate={showContent ? { y: 0 } : { y: -100 }}
         className="fixed top-0 left-0 right-0 z-50"

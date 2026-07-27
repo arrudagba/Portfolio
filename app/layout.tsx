@@ -44,6 +44,19 @@ export default async function RootLayout({
 
   return (
     <html lang={locale} className={`${jetbrainsMono.variable} ${montserrat.variable} ${roboto.variable}`}>
+      <head>
+        {/* Runs before first paint: applies the saved theme and marks whether the
+            preloader already played this session, so neither one flashes. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{
+var t=localStorage.getItem('theme')||'dark';
+document.documentElement.setAttribute('data-theme',t);
+if(sessionStorage.getItem('preloader-seen')==='1'){document.documentElement.setAttribute('data-preloader','skip');}
+}catch(e){document.documentElement.setAttribute('data-theme','dark');}})();`,
+          }}
+        />
+      </head>
       <body style={{ margin: 0, padding: 0 }}>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>

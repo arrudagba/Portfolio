@@ -98,7 +98,7 @@ export default function AboutSection() {
                 <div className="relative rounded-3xl overflow-hidden border-8 border-white shadow-2xl">
                   <div className="relative w-full h-[500px]">
                     <Image
-                      src="/assets/profile/me.svg"
+                      src="/assets/profile/portrait.jpg"
                       alt={t('imageAlt')}
                       fill
                       className="object-cover"

@@ -4,6 +4,10 @@
 
 
 :root {
+  /* Preloader colors, resolved before paint so the overlay can render server-side */
+  --preloader-bg: #F0F2F5;
+  --preloader-stroke: #83C5D8;
+
   /* Light mode colors */
   --primary: 193 46% 73%; /* #83C5D8 */
   --primary-dark: 193 46% 60%;
@@ -18,6 +22,9 @@
 }
 
 [data-theme="dark"] {
+  --preloader-bg: #000000;
+  --preloader-stroke: #47D7FF;
+
   /* Dark mode colors */
   --primary: 191 100% 64%; /* #47D7FF */
   --primary-dark: 191 100% 50%;
@@ -39,6 +46,17 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--text));
   transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Preloader already played this session: hide the overlay before first paint and
+   neutralize the entry animations so content is visible without waiting for hydration. */
+html[data-preloader="skip"] #preloader {
+  display: none !important;
+}
+
+html[data-preloader="skip"] [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
 }
 
 /* Hide scrollbars for timeline and other overflow containers */

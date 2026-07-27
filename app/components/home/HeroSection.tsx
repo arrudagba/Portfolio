@@ -20,9 +20,9 @@ const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
 
 function Stat({ value, label, suffix = "", start }: { value: number; label: string; suffix?: string; start: boolean }) {
   return (
-    <div className="flex items-center justify-center gap-3">
+    <div className="flex items-center justify-center gap-1 sm:gap-3 min-w-0">
       <span
-        className="text-5xl font-extrabold"
+        className="text-3xl sm:text-4xl md:text-5xl font-extrabold"
         style={{ fontFamily: "JetBrains Mono, monospace" }}
       >
         {start ? <CountUp end={value} duration={4} suffix={suffix} /> : <span>0{suffix}</span>}
@@ -68,7 +68,6 @@ export default function HeroSection() {
   const linkColor = theme === 'light' ? '#83C5D8' : '#47D7FF';
   const textColor = 'hsl(var(--text))';
   const textSecondary = 'hsl(var(--text-secondary))';
-  const surface = 'hsl(var(--surface))';
   const bg = 'hsl(var(--background))';
 
   return (
@@ -79,6 +78,7 @@ export default function HeroSection() {
 
             {/* LEFT */}
             <motion.div
+              data-reveal
               initial={{ opacity: 0, x: -40 }}
               animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: -40 }}
               transition={{ duration: 0.8 }}
@@ -139,10 +139,9 @@ export default function HeroSection() {
                     rel="noopener noreferrer"
                     aria-label="Visit Gabriel Arruda's GitHub profile"
                     whileTap={{ scale: 0.95 }}
-                    className="w-11 h-11 rounded-full border flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
-                    style={{ backgroundColor: surface, borderColor: textSecondary }}
+                    className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <Github className="w-5 h-5" style={{ color: specialColor }} />
+                    <Github className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
                   </motion.a>
                   <motion.a
                     href="https://www.linkedin.com/in/arrudagba/"
@@ -150,19 +149,17 @@ export default function HeroSection() {
                     rel="noopener noreferrer"
                     aria-label="Visit Gabriel Arruda's LinkedIn profile"
                     whileTap={{ scale: 0.95 }}
-                    className="w-11 h-11 rounded-full border flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
-                    style={{ backgroundColor: surface, borderColor: textSecondary }}
+                    className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <Linkedin className="w-5 h-5" style={{ color: specialColor }} />
+                    <Linkedin className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
                   </motion.a>
                   <motion.a
                     href="mailto:arrudagbadev@gmail.com"
                     aria-label="Send email to Gabriel Arruda"
                     whileTap={{ scale: 0.95 }}
-                    className="w-11 h-11 rounded-full border flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
-                    style={{ backgroundColor: surface, borderColor: textSecondary }}
+                    className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <Mail className="w-5 h-5" style={{ color: specialColor }} />
+                    <Mail className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
                   </motion.a>
                   <motion.a
                     href="https://mastodon.social/@arrudagba"
@@ -170,10 +167,9 @@ export default function HeroSection() {
                     rel="noopener noreferrer"
                     aria-label="Follow Gabriel Arruda on Mastodon"
                     whileTap={{ scale: 0.95 }}
-                    className="w-11 h-11 rounded-full border flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
-                    style={{ backgroundColor: surface, borderColor: textSecondary }}
+                    className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <FaMastodon className="w-5 h-5" style={{ color: specialColor }} />
+                    <FaMastodon className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
                   </motion.a>
                 </div>
               </div>
@@ -181,6 +177,7 @@ export default function HeroSection() {
 
             {/* RIGHT */}
             <motion.div
+              data-reveal
               initial={{ opacity: 0, x: 40 }}
               animate={showContent ? { opacity: 1, x: 0 } : { opacity: 0, x: 40 }}
               transition={{ duration: 0.8, delay: 0.2 }}
@@ -250,7 +247,7 @@ export default function HeroSection() {
           </div>
 
           {/* STATS */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 mt-[50px]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-8 lg:gap-12 mt-[50px]">
             <Stat value={2} suffix="+" label={t('stats.years')} start={showContent} />
             <Stat value={7} label={t('stats.projects')} start={showContent} />
             <Stat value={20} suffix="+" label={t('stats.skills')} start={showContent} />
