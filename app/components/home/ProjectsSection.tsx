@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
-import { projects } from "./projectsData";
+import { featuredProjects } from "./projectsData";
 import ProjectCard from "./ProjectCard";
 
 export default function ProjectsSection() {
@@ -43,7 +43,7 @@ export default function ProjectsSection() {
 
           {/* Projects Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
-            {projects.map((project, index) => (
+            {featuredProjects.map((project, index) => (
               <ProjectCard key={project.key} project={project} index={index} />
             ))}
           </div>

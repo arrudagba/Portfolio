@@ -6,6 +6,8 @@ import {
   SiPostgresql,
   SiRust,
   SiWebassembly,
+  SiPython,
+  SiDjango,
 } from "react-icons/si";
 import { TbBrandRust } from "react-icons/tb";
 import { IconType } from "react-icons";
@@ -16,7 +18,12 @@ export type Project = {
   image: string;
   github?: string;
   demo?: string;
+  // Shown on the landing page. Everything else lives only on /projects.
+  featured?: boolean;
 };
+
+// The landing page is a teaser, not a catalogue.
+const HOME_PROJECT_LIMIT = 4;
 
 export const projects: Project[] = [
   {
@@ -31,6 +38,7 @@ export const projects: Project[] = [
     image: "/assets/projects/convertkiller.png",
     demo: "https://convert-killer.vercel.app",
     github: "https://github.com/arrudagba/ConvertKiller",
+    featured: true,
   },
   {
     key: "portfolio",
@@ -41,6 +49,7 @@ export const projects: Project[] = [
     ],
     image: "/assets/projects/portfolio.png",
     github: "https://github.com/arrudagba/Portfolio",
+    featured: true,
   },
   {
     key: "casco",
@@ -51,6 +60,7 @@ export const projects: Project[] = [
     ],
     image: "/assets/projects/casco.png",
     demo: "https://casco.inf.puc-rio.br",
+    featured: true,
   },
   {
     key: "urlshortener",
@@ -64,8 +74,49 @@ export const projects: Project[] = [
     image: "/assets/projects/urlshortener.png",
     demo: "https://url-shortener-steel-ten.vercel.app/",
     github: "https://github.com/arrudagba/URL-Shortener",
+    featured: true,
+  },
+  {
+    key: "forecastcrab",
+    technologies: [
+      { name: "Rust", icon: SiRust },
+    ],
+    image: "/assets/projects/forecastcrab.png",
+    github: "https://github.com/arrudagba/ForecastCrab",
+  },
+  {
+    key: "todo",
+    technologies: [
+      { name: "Python", icon: SiPython },
+    ],
+    image: "/assets/projects/todoapp.jpg",
+    github: "https://github.com/arrudagba/To-do-App",
+  },
+  {
+    key: "acessobolsas",
+    technologies: [
+      { name: "Python", icon: SiPython },
+      { name: "Django", icon: SiDjango },
+      { name: "JavaScript", icon: SiJavascript },
+    ],
+    image: "/assets/projects/acessobolsas.png",
+    github: "https://github.com/arrudagba/AcessoBolsas.com",
+  },
+  {
+    key: "webcrawler",
+    technologies: [
+      { name: "Rust", icon: SiRust },
+    ],
+    image: "/assets/projects/webcrawler.png",
+    github: "https://github.com/arrudagba/Rust-Web-Crawler",
   },
 ];
+
+// Landing page grid. The slice is a hard cap: adding a fifth `featured` project
+// will not silently make the section longer.
+export const featuredProjects: Project[] = projects
+  .filter((p) => p.featured)
+  .slice(0, HOME_PROJECT_LIMIT);
 
 export const allTechnologies: { name: string; icon: IconType }[] = (() => {
   const seen = new Map<string, IconType>();

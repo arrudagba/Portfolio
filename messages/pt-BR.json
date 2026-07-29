@@ -112,6 +112,22 @@
             "urlshortener": {
                 "title": "URL Shortener - Serviço Escalável de Encurtador de Links",
                 "description": "URL Shortener é um serviço escalável e eficiente de encurtamento de links construído com Rust (Actix Web) para o backend, Next.js para o frontend e Supabase (PostgreSQL) como banco de dados"
+            },
+            "forecastcrab": {
+                "title": "ForecastCrab - App Nativo de Previsão do Tempo",
+                "description": "Cliente de previsão do tempo leve para desktop escrito em Rust com interface em egui/eframe, buscando condições em tempo real da sua localização atual ou de qualquer cidade do mundo pelas APIs do OpenWeatherMap e do Ipinfo"
+            },
+            "todo": {
+                "title": "To-do App - Gerenciador de Tarefas Desktop",
+                "description": "Gerenciador de tarefas minimalista feito em Python com interface gráfica em Tkinter, permitindo adicionar, concluir e organizar suas tarefas em uma única janela"
+            },
+            "acessobolsas": {
+                "title": "AcessoBolsas.com - Plataforma de Bolsas de Estudo",
+                "description": "Plataforma em Django que conecta estudantes a bolsas de estudo: contas separadas para alunos e organizações, busca por nome e perfil institucional, e painel para publicar e gerenciar oportunidades"
+            },
+            "webcrawler": {
+                "title": "Rust Web Crawler - Rastreador de Links",
+                "description": "Crawler de linha de comando em Rust com busca em largura que extrai recursivamente todos os links dentro de um domínio, com profundidade configurável, saída em texto ou JSON, relatório de erros e log detalhado"
             }
         }
     },
