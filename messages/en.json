@@ -146,7 +146,17 @@
         "noPosts": "No posts found.",
         "postNotFound": "Post not found.",
         "error": "Error",
-        "backHome": "Back to home"
+        "backHome": "Back to home",
+        "comments": "Comments",
+        "searchPlaceholder": "Search posts by title or tag...",
+        "timeAll": "All",
+        "timeShort": "≤ 5 min",
+        "timeMedium": "6–15 min",
+        "timeLong": "> 15 min",
+        "clearFilters": "Clear",
+        "readMore": "Read more",
+        "readLess": "Show less",
+        "noResults": "No posts match your filters."
     },
     "NotFound": {
         "title": "Page Not Found",

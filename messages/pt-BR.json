@@ -146,7 +146,17 @@
         "noPosts": "Nenhum post encontrado.",
         "postNotFound": "Post não encontrado.",
         "error": "Erro",
-        "backHome": "Voltar para o início"
+        "backHome": "Voltar para o início",
+        "comments": "Comentários",
+        "searchPlaceholder": "Buscar posts por título ou tag...",
+        "timeAll": "Todos",
+        "timeShort": "≤ 5 min",
+        "timeMedium": "6–15 min",
+        "timeLong": "> 15 min",
+        "clearFilters": "Limpar",
+        "readMore": "Ler mais",
+        "readLess": "Mostrar menos",
+        "noResults": "Nenhum post corresponde aos filtros."
     },
     "NotFound": {
         "title": "Página Não Encontrada",

@@ -1,10 +1,10 @@
 "use client";
 
 import Image from 'next/image';
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Clock, Tag, Pencil, Sun, Moon, Github, Linkedin, Mail, ArrowLeft } from 'lucide-react';
+import { Clock, Tag, Pencil, Sun, Moon, Github, Linkedin, Mail, ArrowLeft, Search, X } from 'lucide-react';
 import { FaMastodon } from 'react-icons/fa';
 import React from "react";
 import { useTheme } from '../context/ThemeContext';
@@ -24,8 +24,27 @@ const fadeTopDown = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.8 } },
 };
 
+// Reading-time buckets, matched against the leading number in "15 min".
+type TimeFilter = 'all' | 'short' | 'medium' | 'long';
+
+function readingMinutes(time: string): number {
+  const n = parseInt(time, 10);
+  return Number.isNaN(n) ? 0 : n;
+}
+
+function matchesTime(filter: TimeFilter, minutes: number): boolean {
+  if (filter === 'short') return minutes <= 5;
+  if (filter === 'medium') return minutes > 5 && minutes <= 15;
+  if (filter === 'long') return minutes > 15;
+  return true;
+}
+
 export default function BlogPage() {
   const [posts, setPosts] = useState<Post[]>([]);
+  const [query, setQuery] = useState("");
+  const [selectedTags, setSelectedTags] = useState<string[]>([]);
+  const [timeFilter, setTimeFilter] = useState<TimeFilter>('all');
+  const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations('Blog');
 
@@ -37,6 +56,52 @@ export default function BlogPage() {
     }
     fetchPosts();
   }, []);
+
+  const allTags = useMemo(() => {
+    const tags = new Set<string>();
+    for (const post of posts) for (const tag of post.tag) tags.add(tag);
+    return Array.from(tags).sort();
+  }, [posts]);
+
+  const filteredPosts = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return posts.filter((post) => {
+      const matchesQuery =
+        q === "" ||
+        post.title.toLowerCase().includes(q) ||
+        post.tag.some((tag) => tag.toLowerCase().includes(q));
+      const matchesTags =
+        selectedTags.length === 0 ||
+        selectedTags.every((tag) => post.tag.includes(tag));
+      return matchesQuery && matchesTags && matchesTime(timeFilter, readingMinutes(post.time));
+    });
+  }, [posts, query, selectedTags, timeFilter]);
+
+  const toggleTag = (tag: string) => {
+    setSelectedTags((prev) =>
+      prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag]
+    );
+  };
+
+  const toggleExpanded = (slug: string) => {
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(slug)) next.delete(slug); else next.add(slug);
+      return next;
+    });
+  };
+
+  const hasActiveFilters = query !== "" || selectedTags.length > 0 || timeFilter !== 'all';
+  const chipInactive = {
+    backgroundColor: 'transparent',
+    color: theme === 'dark' ? '#A5A5A5' : '#6B7280',
+    borderColor: theme === 'dark' ? '#3f3f3f' : '#d4d4d8',
+  };
+  const chipActive = {
+    backgroundColor: theme === 'dark' ? '#039dfc' : '#1f2937',
+    color: '#fff',
+    borderColor: 'transparent',
+  };
 
   return (
     <motion.main
@@ -144,7 +209,80 @@ export default function BlogPage() {
         {t('welcome')}
       </h1>
 
-      <div 
+      {/* Search + filters */}
+      <div className="w-full max-w-full md:max-w-4xl px-4 md:px-0 mt-6 space-y-4">
+        <div
+          className="flex items-center gap-3 px-4 py-2.5 rounded-full border"
+          style={{
+            backgroundColor: theme === 'dark' ? '#202020' : '#f4f4f5',
+            borderColor: theme === 'dark' ? '#3f3f3f' : '#d4d4d8',
+          }}
+        >
+          <Search className="w-4 h-4 shrink-0" style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280' }} aria-hidden="true" />
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={t('searchPlaceholder')}
+            aria-label={t('searchPlaceholder')}
+            className="w-full bg-transparent outline-none text-sm"
+            style={{ color: theme === 'dark' ? '#fff' : '#000' }}
+          />
+          {query !== "" && (
+            <button onClick={() => setQuery("")} aria-label={t('clearFilters')} className="shrink-0 hover:opacity-70">
+              <X className="w-4 h-4" style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280' }} />
+            </button>
+          )}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Tag className="w-4 h-4" style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280' }} aria-hidden="true" />
+          {allTags.map((tag) => (
+            <button
+              key={tag}
+              onClick={() => toggleTag(tag)}
+              aria-pressed={selectedTags.includes(tag)}
+              className="px-3 py-1 rounded-full text-xs font-medium border transition-colors"
+              style={selectedTags.includes(tag) ? chipActive : chipInactive}
+            >
+              {tag}
+            </button>
+          ))}
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <Clock className="w-4 h-4" style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280' }} aria-hidden="true" />
+          {([
+            ['all', t('timeAll')],
+            ['short', t('timeShort')],
+            ['medium', t('timeMedium')],
+            ['long', t('timeLong')],
+          ] as [TimeFilter, string][]).map(([value, label]) => (
+            <button
+              key={value}
+              onClick={() => setTimeFilter(value)}
+              aria-pressed={timeFilter === value}
+              className="px-3 py-1 rounded-full text-xs font-medium border transition-colors"
+              style={timeFilter === value ? chipActive : chipInactive}
+            >
+              {label}
+            </button>
+          ))}
+
+          {hasActiveFilters && (
+            <button
+              onClick={() => { setQuery(""); setSelectedTags([]); setTimeFilter('all'); }}
+              className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border transition-colors hover:opacity-80"
+              style={{ ...chipInactive, color: theme === 'dark' ? '#fff' : '#000' }}
+            >
+              <X className="w-3 h-3" aria-hidden="true" />
+              {t('clearFilters')}
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div
         className="max-w-full md:max-w-4xl p-4 md:p-6 rounded-2xl mt-6"
         style={{
           backgroundColor: theme === 'dark' ? '#202020' : '#E4E4E7',
@@ -153,8 +291,8 @@ export default function BlogPage() {
       >
         <div className="overflow-y-scroll h-[60vh] px-2 md:px-4">
           <ul className="space-y-6">
-            {posts.length > 0 ? (
-              posts.map((post) => (
+            {filteredPosts.length > 0 ? (
+              filteredPosts.map((post) => (
                 <React.Fragment key={post.slug}>
                   <li 
                     className="p-4 rounded-xl shadow-md max-w-full"
@@ -182,13 +320,23 @@ export default function BlogPage() {
                           <p style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280', fontSize: '14px' }}>{post.tag.join(", ")}</p>
                         </div>
                       </div>
-                      <div className="w-full md:max-w-lg line-clamp-6">
-                        <p 
-                          className="text-sm md:text-base leading-relaxed"
+                      <div className="w-full md:max-w-lg">
+                        <p
+                          className={`text-sm md:text-base leading-relaxed ${expanded.has(post.slug) ? '' : 'line-clamp-6'}`}
                           style={{ color: theme === 'dark' ? '#d4d4d4' : '#3f3f46' }}
                         >
                           {post.description}
                         </p>
+                        {post.description.length > 220 && (
+                          <button
+                            onClick={() => toggleExpanded(post.slug)}
+                            aria-expanded={expanded.has(post.slug)}
+                            className="mt-2 text-sm font-medium hover:underline"
+                            style={{ color: theme === 'dark' ? '#039dfc' : '#1d4ed8' }}
+                          >
+                            {expanded.has(post.slug) ? t('readLess') : t('readMore')}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </li>
@@ -199,11 +347,11 @@ export default function BlogPage() {
                 </React.Fragment>
               ))
             ) : (
-              <p 
+              <p
                 className="text-center"
                 style={{ color: theme === 'dark' ? '#9ca3af' : '#374151' }}
               >
-                {t('noPosts')}
+                {posts.length > 0 ? t('noResults') : t('noPosts')}
               </p>
             )}
           </ul>

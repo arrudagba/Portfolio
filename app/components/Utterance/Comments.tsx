@@ -38,5 +38,5 @@ export default function UtterancesComments() {
     };
   }, [theme]);
 
-  return <div ref={ref} id="utterances-container" className="w-full md:w-[80%] mx-auto p-8" />;
+  return <div ref={ref} id="utterances-container" className="w-full" />;
 }
