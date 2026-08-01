@@ -99,7 +99,7 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
             <div
               className="w-14 h-7 rounded-full border relative transition-colors duration-300"
               style={{
-                backgroundColor: isDark ? '#039dfc' : '#1f2937',
+                backgroundColor: isDark ? 'hsl(var(--primary))' : '#1f2937',
                 borderColor: '#A5A5A5'
               }}
             >
@@ -134,8 +134,8 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
                   style={
                     active
                       ? {
-                          backgroundColor: isDark ? '#039dfc' : '#1f2937',
-                          color: '#fff',
+                          backgroundColor: 'hsl(var(--primary))',
+                          color: '#0d0d0d',
                           borderColor: 'transparent',
                         }
                       : {
@@ -235,7 +235,7 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
             <Github
               className="w-5 h-5 transition-colors"
               style={{ color: isDark ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = isDark ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = isDark ? '#A5A5A5' : '#000'}
             />
           </a>
@@ -243,7 +243,7 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
             <Linkedin
               className="w-5 h-5 transition-colors"
               style={{ color: isDark ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = isDark ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = isDark ? '#A5A5A5' : '#000'}
             />
           </a>
@@ -251,7 +251,7 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
             <FaMastodon
               className="w-5 h-5 transition-colors"
               style={{ color: isDark ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = isDark ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = isDark ? '#A5A5A5' : '#000'}
             />
           </a>
@@ -259,7 +259,7 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
             <Mail
               className="w-5 h-5 transition-colors"
               style={{ color: isDark ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = isDark ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = isDark ? '#A5A5A5' : '#000'}
             />
           </a>

@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Clock, Tag, Pencil, Sun, Moon, Github, Linkedin, Mail, ArrowLeft, Search, X } from 'lucide-react';
+import { Clock, Tag, Pencil, Sun, Moon, Github, Linkedin, Mail, ArrowLeft, Search, X, Languages } from 'lucide-react';
 import { FaMastodon } from 'react-icons/fa';
 import React from "react";
 import { useTheme } from '../context/ThemeContext';
@@ -17,6 +17,7 @@ interface Post {
   time: string;
   tag: string[];
   description: string;
+  languages: string[];
 }
 
 const fadeTopDown = {
@@ -44,6 +45,7 @@ export default function BlogPage() {
   const [query, setQuery] = useState("");
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
   const [timeFilter, setTimeFilter] = useState<TimeFilter>('all');
+  const [selectedLangs, setSelectedLangs] = useState<string[]>([]);
   const [expanded, setExpanded] = useState<Set<string>>(new Set());
   const { theme, toggleTheme } = useTheme();
   const t = useTranslations('Blog');
@@ -63,6 +65,14 @@ export default function BlogPage() {
     return Array.from(tags).sort();
   }, [posts]);
 
+  // Every language any post is available in, so the filter only ever offers
+  // options that return something.
+  const allLanguages = useMemo(() => {
+    const langs = new Set<string>();
+    for (const post of posts) for (const lang of post.languages ?? []) langs.add(lang);
+    return Array.from(langs).sort();
+  }, [posts]);
+
   const filteredPosts = useMemo(() => {
     const q = query.trim().toLowerCase();
     return posts.filter((post) => {
@@ -73,9 +83,19 @@ export default function BlogPage() {
       const matchesTags =
         selectedTags.length === 0 ||
         selectedTags.every((tag) => post.tag.includes(tag));
-      return matchesQuery && matchesTags && matchesTime(timeFilter, readingMinutes(post.time));
+      // A post matches if it is available in ANY of the picked languages —
+      // requiring all of them would hide every single-language post.
+      const matchesLangs =
+        selectedLangs.length === 0 ||
+        selectedLangs.some((lang) => (post.languages ?? []).includes(lang));
+      return (
+        matchesQuery &&
+        matchesTags &&
+        matchesLangs &&
+        matchesTime(timeFilter, readingMinutes(post.time))
+      );
     });
-  }, [posts, query, selectedTags, timeFilter]);
+  }, [posts, query, selectedTags, selectedLangs, timeFilter]);
 
   const toggleTag = (tag: string) => {
     setSelectedTags((prev) =>
@@ -91,15 +111,23 @@ export default function BlogPage() {
     });
   };
 
-  const hasActiveFilters = query !== "" || selectedTags.length > 0 || timeFilter !== 'all';
+  const toggleLang = (lang: string) => {
+    setSelectedLangs((prev) =>
+      prev.includes(lang) ? prev.filter((l) => l !== lang) : [...prev, lang]
+    );
+  };
+
+  const hasActiveFilters =
+    query !== "" || selectedTags.length > 0 || selectedLangs.length > 0 || timeFilter !== 'all';
   const chipInactive = {
     backgroundColor: 'transparent',
     color: theme === 'dark' ? '#A5A5A5' : '#6B7280',
     borderColor: theme === 'dark' ? '#3f3f3f' : '#d4d4d8',
   };
+  // The primary accent is light in both themes, so active chips take dark text.
   const chipActive = {
-    backgroundColor: theme === 'dark' ? '#039dfc' : '#1f2937',
-    color: '#fff',
+    backgroundColor: 'hsl(var(--primary))',
+    color: '#0d0d0d',
     borderColor: 'transparent',
   };
 
@@ -129,7 +157,7 @@ export default function BlogPage() {
             <div
               className={`w-14 h-7 rounded-full border relative transition-colors duration-300`}
               style={{
-                backgroundColor: theme === 'dark' ? '#039dfc' : '#1f2937',
+                backgroundColor: theme === 'dark' ? 'hsl(var(--primary))' : '#1f2937',
                 borderColor: '#A5A5A5'
               }}
             >
@@ -171,7 +199,7 @@ export default function BlogPage() {
             <Github 
               className="w-5 h-5 transition-colors" 
               style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
             />
           </a>
@@ -179,7 +207,7 @@ export default function BlogPage() {
             <Linkedin 
               className="w-5 h-5 transition-colors" 
               style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
             />
           </a>
@@ -187,7 +215,7 @@ export default function BlogPage() {
             <FaMastodon 
               className="w-5 h-5 transition-colors" 
               style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
             />
           </a>
@@ -195,7 +223,7 @@ export default function BlogPage() {
             <Mail 
               className="w-5 h-5 transition-colors" 
               style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-              onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+              onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
               onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
             />
           </a>
@@ -269,9 +297,27 @@ export default function BlogPage() {
             </button>
           ))}
 
+          {allLanguages.length > 1 && (
+            <>
+              <span className="w-px h-5 mx-1" style={{ backgroundColor: theme === 'dark' ? '#3f3f3f' : '#d4d4d8' }} />
+              <Languages className="w-4 h-4" style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280' }} aria-hidden="true" />
+              {allLanguages.map((lang) => (
+                <button
+                  key={lang}
+                  onClick={() => toggleLang(lang)}
+                  aria-pressed={selectedLangs.includes(lang)}
+                  className="px-3 py-1 rounded-full text-xs font-semibold uppercase border transition-colors"
+                  style={selectedLangs.includes(lang) ? chipActive : chipInactive}
+                >
+                  {lang}
+                </button>
+              ))}
+            </>
+          )}
+
           {hasActiveFilters && (
             <button
-              onClick={() => { setQuery(""); setSelectedTags([]); setTimeFilter('all'); }}
+              onClick={() => { setQuery(""); setSelectedTags([]); setSelectedLangs([]); setTimeFilter('all'); }}
               className="flex items-center gap-1 px-3 py-1 rounded-full text-xs font-medium border transition-colors hover:opacity-80"
               style={{ ...chipInactive, color: theme === 'dark' ? '#fff' : '#000' }}
             >
@@ -319,6 +365,23 @@ export default function BlogPage() {
                           <Tag className="w-4 h-4" style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280' }} />
                           <p style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280', fontSize: '14px' }}>{post.tag.join(", ")}</p>
                         </div>
+                        {(post.languages?.length ?? 0) > 0 && (
+                          <div className="flex items-center gap-1.5 mt-2">
+                            <Languages className="w-4 h-4" style={{ color: theme === 'dark' ? '#A5A5A5' : '#6B7280' }} aria-hidden="true" />
+                            {post.languages.map((lang) => (
+                              <span
+                                key={lang}
+                                className="px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase border"
+                                style={{
+                                  color: theme === 'dark' ? '#A5A5A5' : '#6B7280',
+                                  borderColor: theme === 'dark' ? '#3f3f3f' : '#d4d4d8',
+                                }}
+                              >
+                                {lang}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                       <div className="w-full md:max-w-lg">
                         <p
@@ -332,7 +395,7 @@ export default function BlogPage() {
                             onClick={() => toggleExpanded(post.slug)}
                             aria-expanded={expanded.has(post.slug)}
                             className="mt-2 text-sm font-medium hover:underline"
-                            style={{ color: theme === 'dark' ? '#039dfc' : '#1d4ed8' }}
+                            style={{ color: 'hsl(var(--primary-dark))' }}
                           >
                             {expanded.has(post.slug) ? t('readLess') : t('readMore')}
                           </button>
@@ -366,7 +429,7 @@ export default function BlogPage() {
           <Github 
             className="w-5 h-5 transition-colors" 
             style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-            onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+            onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
             onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
           />
         </a>
@@ -374,7 +437,7 @@ export default function BlogPage() {
           <Linkedin 
             className="w-5 h-5 transition-colors" 
             style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-            onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+            onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
             onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
           />
         </a>
@@ -382,7 +445,7 @@ export default function BlogPage() {
           <FaMastodon 
             className="w-5 h-5 transition-colors" 
             style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-            onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+            onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
             onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
           />
         </a>
@@ -390,7 +453,7 @@ export default function BlogPage() {
           <Mail 
             className="w-5 h-5 transition-colors" 
             style={{ color: theme === 'dark' ? '#A5A5A5' : '#000' }}
-            onMouseEnter={(e) => e.currentTarget.style.color = theme === 'dark' ? '#fff' : '#1d4ed8'}
+            onMouseEnter={(e) => e.currentTarget.style.color = 'hsl(var(--primary))'}
             onMouseLeave={(e) => e.currentTarget.style.color = theme === 'dark' ? '#A5A5A5' : '#000'}
           />
         </a>

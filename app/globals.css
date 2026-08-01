@@ -9,6 +9,7 @@
   --preloader-stroke: #83C5D8;
 
   /* Light mode colors */
+  --background: 0 0% 100%;
   --primary: 193 46% 73%; /* #83C5D8 */
   --primary-dark: 193 46% 60%;
   --accent: 193 46% 73%; /* #83C5D8 */
@@ -127,7 +128,7 @@ html[data-preloader="skip"] [data-reveal] {
 }
 
 .post-content a {
-  color: #3162d4;
+  color: hsl(var(--primary-dark));
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -250,7 +251,7 @@ html {
 .post-content .note a,
 .post-content [id="warning"] a,
 .post-content [id="note"] a {
-  color: #3162d4;
+  color: hsl(var(--primary-dark));
 }
 
 .post-content .code,

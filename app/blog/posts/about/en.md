@@ -9,7 +9,7 @@ description: "This post is a glimpse into who I am, what I do, and why I’m pas
 <p align="center">
   <img src="/blog/about/01.gif" alt="First">
 </p>
-Hello, my name is <u>Gabriel Arruda</u>, but you may know me online as <a href="https://github.com/arrudagba" style="color: #3162d4;">arrudagba</a>. I'm a Software Engineer with a keen interest in Cybersecurity and am completing a degree in Computer Science. Through time, I've been hands-on building secure and sharpened applications and gradually layered on challenges aimed at keeping systems safe from ever-evolving threats.
+Hello, my name is <u>Gabriel Arruda</u>, but you may know me online as <a href="https://github.com/arrudagba">arrudagba</a>. I'm a Software Engineer with a keen interest in Cybersecurity and am completing a degree in Computer Science. Through time, I've been hands-on building secure and sharpened applications and gradually layered on challenges aimed at keeping systems safe from ever-evolving threats.
 
 I stand at the intersection of software engineering and cybersecurity and strive to develop solutions that are creative and efficient yet robust and secure. I enjoy involvement in anything that calls for combining technical skill together with security-mindedness—whatever that might be from refining code, strengthening security, or just getting ahead of the latest vulnerability.
 
