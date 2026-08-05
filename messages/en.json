@@ -96,6 +96,8 @@
         "subtitle": "Here's a curated selection showcasing my expertise and the achieved results",
         "liveDemo": "Live Demo",
         "viewMore": "View more projects",
+        "readMore": "Read more",
+        "readLess": "Read less",
         "items": {
             "convertkiller": {
                 "title": "ConvertKiller - File Conversion & Compression Tool",
@@ -104,6 +106,10 @@
             "portfolio": {
                 "title": "Portfolio",
                 "description": "My personal portfolio website showcasing my projects, skills, and experience as a Full-stack Developer and UI/UX Designer"
+            },
+            "arethusa": {
+                "title": "Arethusa Store",
+                "description": "Online store for the jewelry brand Arethusa; a project that handles the entire product showcase and sales process via the website, utilizing a payment gateway"
             },
             "casco": {
                 "title": "CASCO's Website",

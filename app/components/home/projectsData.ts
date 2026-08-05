@@ -8,6 +8,7 @@ import {
   SiWebassembly,
   SiPython,
   SiDjango,
+  SiMysql,
 } from "react-icons/si";
 import { TbBrandRust } from "react-icons/tb";
 import { IconType } from "react-icons";
@@ -27,20 +28,6 @@ const HOME_PROJECT_LIMIT = 4;
 
 export const projects: Project[] = [
   {
-    key: "convertkiller",
-    technologies: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "Tailwind", icon: SiTailwindcss },
-      { name: "WASM", icon: SiWebassembly },
-      { name: "Rust", icon: SiRust },
-    ],
-    image: "/assets/projects/convertkiller.png",
-    demo: "https://convert-killer.vercel.app",
-    github: "https://github.com/arrudagba/ConvertKiller",
-    featured: true,
-  },
-  {
     key: "portfolio",
     technologies: [
       { name: "Next.js", icon: SiNextdotjs },
@@ -49,6 +36,18 @@ export const projects: Project[] = [
     ],
     image: "/assets/projects/portfolio.png",
     github: "https://github.com/arrudagba/Portfolio",
+    featured: true,
+  },
+    {
+    key: "arethusa",
+    technologies: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "Typescript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "MySQL", icon: SiMysql },
+    ],
+    image: "/assets/projects/arethusa.png",
+    demo: "https://arethusa.com.br/",
     featured: true,
   },
   {
@@ -63,6 +62,20 @@ export const projects: Project[] = [
     featured: true,
   },
   {
+    key: "convertkiller",
+    technologies: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "WASM", icon: SiWebassembly },
+      { name: "Rust", icon: SiRust },
+    ],
+    image: "/assets/projects/convertkiller.png",
+    demo: "https://convert-killer.vercel.app",
+    github: "https://github.com/arrudagba/ConvertKiller",
+    featured: true,
+  },
+  {
     key: "urlshortener",
     technologies: [
       { name: "Next.js", icon: SiNextdotjs },
@@ -74,7 +87,6 @@ export const projects: Project[] = [
     image: "/assets/projects/urlshortener.png",
     demo: "https://url-shortener-steel-ten.vercel.app/",
     github: "https://github.com/arrudagba/URL-Shortener",
-    featured: true,
   },
   {
     key: "forecastcrab",

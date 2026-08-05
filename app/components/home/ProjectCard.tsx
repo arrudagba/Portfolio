@@ -1,13 +1,22 @@
 "use client";
 
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { ExternalLink, Github } from "lucide-react";
+import { ChevronDown, ExternalLink, Github } from "lucide-react";
 import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { Project } from "./projectsData";
 
+// Roughly what fits in the two clamped lines of the card. Below this the toggle
+// would do nothing, so it is not rendered at all.
+const DESCRIPTION_CLAMP_CHARS = 110;
+
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const t = useTranslations('Projects');
+  const [expanded, setExpanded] = useState(false);
+
+  const description: string = t(`items.${project.key}.description` as never);
+  const isLong = description.length > DESCRIPTION_CLAMP_CHARS;
 
   return (
     <motion.div
@@ -83,12 +92,29 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         </div>
 
         {/* Description */}
-        <p
-          className="text-sm mb-6 line-clamp-2"
-          style={{ color: "hsl(var(--text-secondary))" }}
-        >
-          {t(`items.${project.key}.description` as never)}
-        </p>
+        <div className="mb-6">
+          <p
+            className={`text-sm ${expanded ? "" : "line-clamp-2"}`}
+            style={{ color: "hsl(var(--text-secondary))" }}
+          >
+            {description}
+          </p>
+
+          {isLong && (
+            <button
+              onClick={() => setExpanded((prev) => !prev)}
+              aria-expanded={expanded}
+              className="inline-flex items-center gap-1 mt-2 text-xs font-medium transition-opacity hover:opacity-70"
+              style={{ color: "hsl(var(--primary))" }}
+            >
+              {expanded ? t('readLess') : t('readMore')}
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-300 ${expanded ? "rotate-180" : ""}`}
+                aria-hidden="true"
+              />
+            </button>
+          )}
+        </div>
 
         {/* Action Buttons */}
         <div className="flex items-center gap-3">

@@ -96,6 +96,8 @@
         "subtitle": "Aqui está uma seleção curada que demonstra minha experiência e os resultados alcançados",
         "liveDemo": "Demonstração Ao Vivo",
         "viewMore": "Ver mais projetos",
+        "readMore": "Ler mais",
+        "readLess": "Ler menos",
         "items": {
             "convertkiller": {
                 "title": "ConvertKiller - Conversor & Compressor de Arquivos",
@@ -104,6 +106,10 @@
             "portfolio": {
                 "title": "Portfólio",
                 "description": "Meu site de portfólio pessoal apresentando meus projetos, habilidades e experiência como Desenvolvedor Full-stack e UI/UX Designer"
+            },
+            "arethusa": {
+                "title": "Loja Arethusa",
+                "description": "Loja online da marca de joias Arethusa; um projeto que gerencia toda a vitrine de produtos e o processo de vendas pelo site, utilizando um gateway de pagamento."
             },
             "casco": {
                 "title": "Site do CASCO",
