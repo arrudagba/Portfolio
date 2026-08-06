@@ -2,7 +2,7 @@
 title: "Sobre"
 date: "02-09-2025"
 slug: "about"
-tag: ["sobre"]
+tag: ["about"]
 time: "2 min"
 description: "Este post é um vislumbre de quem eu sou, do que eu faço e do porquê de eu ser apaixonado por construir sistemas seguros e compartilhar conhecimento com a comunidade de tecnologia."
 ---
