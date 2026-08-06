@@ -185,11 +185,23 @@ html[data-preloader="skip"] [data-reveal] {
 .post-content li { margin-bottom: 0.375rem; }
 .post-content li > p { margin-bottom: 0.375rem; }
 
+/* Every image in a post opens in the zoomable lightbox (see PostBody.tsx). */
 .post-content img {
   max-width: 100%;
   height: auto;
   border-radius: 0.75rem;
   margin: 0.5rem auto;
+  cursor: zoom-in;
+  transition: opacity 0.2s ease;
+}
+
+.post-content img:hover {
+  opacity: 0.9;
+}
+
+/* Images that are links keep the link behavior, so no zoom affordance. */
+.post-content a img {
+  cursor: pointer;
 }
 
 .post-content a {

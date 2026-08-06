@@ -7,6 +7,7 @@ import { FaMastodon } from 'react-icons/fa';
 import { motion } from "framer-motion";
 import { FadeLoader } from 'react-spinners';
 import UtterancesComments from '../../components/Utterance/Comments';
+import PostBody from '../../components/blog/PostBody';
 import { useTranslations } from 'next-intl';
 
 interface PostData {
@@ -204,10 +205,9 @@ export default function BlogPost({ params }: { params: Promise<{ slug: string }>
           </header>
 
           {/* Post body: the page itself scrolls, no nested scroll container */}
-          <div
-            className="post-content"
+          <PostBody
+            html={post.contentHtml}
             style={{ color: isDark ? '#d4d4d4' : '#27272a', opacity: loading ? 0.5 : 1, transition: 'opacity 0.2s' }}
-            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
         </article>
 
