@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import './globals.css';
 import { ThemeProvider } from './context/ThemeContext';
-import { JetBrains_Mono, Montserrat, Roboto } from 'next/font/google';
+import { JetBrains_Mono, Roboto } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages, getLocale } from 'next-intl/server';
+import { LoadingProvider } from './context/LoadingContext';
+import MotionProvider from './components/MotionProvider';
+import Preloader from './components/Preloader';
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -11,28 +14,34 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  variable: '--font-montserrat',
-  display: 'swap',
-});
-
+// Only blog posts are set in Roboto (see .post-content in globals.css), so it is
+// not preloaded on every route, and only the weights the post styles use ship.
 const roboto = Roboto({
-  weight: ['100', '300', '400', '500', '700', '900'],
+  weight: ['400', '500', '700'],
   subsets: ['latin'],
   variable: '--font-roboto',
   display: 'swap',
+  preload: false,
 });
 
+const DESCRIPTION =
+  'Gabriel Arruda — Software Engineer and Cybersecurity enthusiast specializing in Full-stack Development and Application Security.';
+
 export const metadata: Metadata = {
-  title: 'Gabriel Arruda.',
+  title: {
+    default: 'Gabriel Arruda.',
+    template: '%s | Gabriel Arruda.',
+  },
+  description: DESCRIPTION,
   icons: {
     icon: '/favicon.ico',
   },
+  openGraph: {
+    title: 'Gabriel Arruda.',
+    description: DESCRIPTION,
+    type: 'website',
+  },
 };
-
-import { LoadingProvider } from './context/LoadingContext';
-import Preloader from './components/Preloader';
 
 export default async function RootLayout({
   children,
@@ -43,7 +52,13 @@ export default async function RootLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} className={`${jetbrainsMono.variable} ${montserrat.variable} ${roboto.variable}`}>
+    // The pre-paint script below sets data-theme / data-preloader on <html> before
+    // React hydrates, so those attributes legitimately differ from the server HTML.
+    <html
+      lang={locale}
+      className={`${jetbrainsMono.variable} ${roboto.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         {/* Runs before first paint: applies the saved theme and marks whether the
             preloader already played this session, so neither one flashes. */}
@@ -61,8 +76,10 @@ if(sessionStorage.getItem('preloader-seen')==='1'){document.documentElement.setA
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <LoadingProvider>
-              <Preloader />
-              {children}
+              <MotionProvider>
+                <Preloader />
+                {children}
+              </MotionProvider>
             </LoadingProvider>
           </ThemeProvider>
         </NextIntlClientProvider>

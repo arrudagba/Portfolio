@@ -4,6 +4,9 @@
 
 
 :root {
+  /* Native controls and scrollbars follow the active theme. */
+  color-scheme: light;
+
   /* Preloader colors, resolved before paint so the overlay can render server-side */
   --preloader-bg: #F0F2F5;
   --preloader-stroke: #83C5D8;
@@ -19,6 +22,9 @@
   --title: 0 0% 0%; /* #000000 */
   --button: 193 46% 73%; /* #83C5D8 */
   --button-text: 0 0% 0%; /* #000000 */
+  /* Text/icons on a primary-filled surface. Light: the --button-text token (black,
+     10.9:1 on #83C5D8; white was 1.9:1). Dark: the page background, as before. */
+  --on-primary: var(--button-text);
   --link: 193 46% 73%; /* #83C5D8 */
 
   /* Blog post building blocks — light theme. The dark values live in the
@@ -48,7 +54,7 @@
   /* Syntax highlighting — light palette, readable on the light code block. */
   --syntax-keyword: #cf222e;
   --syntax-string: #0a3069;
-  --syntax-comment: #6e7781;
+  --syntax-comment: #636c76; /* 5:1 on the code block (was 4.3:1) */
   --syntax-number: #0550ae;
   --syntax-title: #8250df;
   --syntax-params: #953800;
@@ -56,6 +62,7 @@
 }
 
 [data-theme="dark"] {
+  color-scheme: dark;
   --preloader-bg: #000000;
   --preloader-stroke: #47D7FF;
 
@@ -67,6 +74,7 @@
   --surface: 240 10% 18%;
   --text: 220 14% 96%;
   --text-secondary: 220 10% 70%;
+  --on-primary: var(--background);
 
   /* Blog post building blocks — dark theme (the original hand-written look). */
   --post-warning-bg: #1c1c1c;
@@ -94,11 +102,11 @@
   /* Syntax highlighting — Monokai, matching what older posts hand-rolled. */
   --syntax-keyword: #66d9ef;
   --syntax-string: #e6db74;
-  --syntax-comment: #75715e;
+  --syntax-comment: #a09c87; /* Monokai comment, lifted to 5:1 (was 2.9:1) */
   --syntax-number: #ae81ff;
   --syntax-title: #a6e22e;
   --syntax-params: #fd971f;
-  --syntax-meta: #f92672;
+  --syntax-meta: #ff6090; /* Monokai pink, lifted to 4.9:1 (was 3.7:1) */
 }
 
 * {
@@ -112,6 +120,22 @@ body {
   background-color: hsl(var(--background));
   color: hsl(var(--text));
   transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Headings wrap into even lines instead of leaving a single orphaned word. */
+h1, h2, h3, h4 {
+  text-wrap: balance;
+}
+
+/* One visible focus ring for keyboard users everywhere; mouse clicks stay clean. */
+:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+a, button, label, input[type="checkbox"] {
+  touch-action: manipulation;
 }
 
 /* Preloader already played this session: hide the overlay before first paint and
@@ -214,6 +238,20 @@ html[data-preloader="skip"] [data-reveal] {
    so posts don't need onclick="scrollIntoView" handlers. */
 html {
   scroll-behavior: smooth;
+}
+
+/* Reduced motion: no smooth scrolling and no decorative loops. framer-motion is
+   handled by <MotionConfig reducedMotion="user"> in MotionProvider. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-spin-slow,
+  .animate-dash,
+  .animate-blob {
+    animation: none;
+  }
 }
 
 /* Anchor targets clear the sticky post header. */
@@ -430,6 +468,34 @@ html {
   50% {
     stroke-dasharray: 90 150 1 150;
     stroke-dashoffset: -124;
+  }
+}
+
+/* Page entrance for the blog list and posts: fade in while dropping 50px.
+   Pure CSS so it runs on the server-rendered HTML before hydration. */
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes page-enter-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.page-enter {
+  animation: page-enter 0.8s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-enter {
+    animation-name: page-enter-fade;
   }
 }
 

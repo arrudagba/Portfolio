@@ -65,7 +65,8 @@ export default function CareerTimeline() {
             <button
               key={tabType}
               onClick={() => setTab(tabType)}
-              className="py-2 rounded-md text-sm font-medium transition-all"
+              aria-pressed={active}
+              className="py-2 rounded-md text-sm font-medium transition-colors"
               style={{
                 background: active ? "hsl(var(--background))" : "transparent",
                 color: active
@@ -93,24 +94,34 @@ export default function CareerTimeline() {
         >
           {data.map((item, i) => (
             <li key={i} className="relative ml-8 py-6">
-              {/* Logo */}
-              <a
-                href={item.link}
-                target="_blank"
-                className="absolute -left-14 top-6 w-12 h-12 rounded-full flex items-center justify-center border"
-                style={{
+              {/* Logo — a link only when there is somewhere to go */}
+              {(() => {
+                const logo = (
+                  <Image
+                    src={item.logo}
+                    alt={item.company}
+                    width={32}
+                    height={32}
+                    // Fixed box: the logos aren't square, object-contain fits them inside it.
+                    className="w-8 h-8 object-contain"
+                  />
+                );
+                const className =
+                  "absolute -left-14 top-6 w-12 h-12 rounded-full flex items-center justify-center border";
+                const style = {
                   background: "hsl(var(--background))",
                   borderColor: "hsl(var(--border))",
-                }}
-              >
-                <Image
-                  src={item.logo}
-                  alt={item.company}
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                />
-              </a>
+                };
+                return item.link ? (
+                  <a href={item.link} target="_blank" rel="noopener noreferrer" className={className} style={style}>
+                    {logo}
+                  </a>
+                ) : (
+                  <div className={className} style={style}>
+                    {logo}
+                  </div>
+                );
+              })()}
 
               {/* Content */}
               <div className="space-y-2">
@@ -156,13 +167,14 @@ export default function CareerTimeline() {
                         key={j}
                         href={p.url}
                         target="_blank"
-                        className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-medium transition-colors"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-medium transition-opacity hover:opacity-80"
                         style={{
                           background: "hsl(var(--primary))",
-                          color: "hsl(var(--background))",
+                          color: "hsl(var(--on-primary))",
                         }}
                       >
-                        <Globe className="w-3 h-3" />
+                        <Globe className="w-3 h-3" aria-hidden="true" />
                         {p.name}
                       </a>
                     ))}

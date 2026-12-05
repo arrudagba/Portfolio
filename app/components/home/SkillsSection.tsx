@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Code, Server, Users, Eye,
   Sparkles, Target,
@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { LucideIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { useTheme } from "@/app/context/ThemeContext";
 
 import {
   SiHtml5,
@@ -193,14 +194,14 @@ function SkillsOverview() {
         viewport={{ once: true }}
         className="text-center mb-10 sm:mb-14"
       >
-        <h3
+        <h2
           className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3"
           style={{ color: "hsl(var(--text))" }}
         >
           {t('overviewTitle')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[hsl(var(--primary))] via-[hsl(var(--primary-dark))] to-[hsl(var(--accent))]">{t('overviewAccent')}</span>
-        </h3>
+        </h2>
         <p
-          className="max-w-2xl mx-auto text-base sm:text-lg"
+          className="max-w-2xl mx-auto text-base sm:text-lg text-pretty"
           style={{ color: "hsl(var(--text-secondary))" }}
         >
           {t('overviewDesc')}
@@ -242,16 +243,17 @@ function SkillsOverview() {
                     <Icon
                       className="w-5 h-5 block"
                       style={{ color: "hsl(var(--primary))" }}
+                      aria-hidden="true"
                     />
                   </div>
 
                   <div>
-                    <h4
+                    <h3
                       className="text-lg sm:text-xl font-semibold"
                       style={{ color: "hsl(var(--text))" }}
                     >
                       {t(`categories.${category.id}.title` as any)}{" "}
-                    </h4>
+                    </h3>
                     <p
                       className="text-sm sm:text-base mt-1"
                       style={{ color: "hsl(var(--text-secondary))" }}
@@ -273,7 +275,7 @@ function SkillsOverview() {
                         borderColor: "hsl(var(--primary) / 0.3)",
                       }}
                     >
-                      <ItemIcon className="w-3.5 h-3.5" />
+                      <ItemIcon className="w-3.5 h-3.5" aria-hidden="true" />
                       {name}
                     </span>
                   ))}
@@ -292,19 +294,22 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerSize, setContainerSize] = useState({ width: 0, height: 0 });
+  // The canvas reads --primary when it draws, so it has to redraw on theme change.
+  const { theme } = useTheme();
 
-  // Update container size on mount and resize
+  // Track the container's own size (not the window's): it only fires when the
+  // chart's box actually changes, and React skips the update when it hasn't.
   useEffect(() => {
-    const updateSize = () => {
-      if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        setContainerSize({ width: rect.width, height: rect.height });
-      }
-    };
-
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    return () => window.removeEventListener('resize', updateSize);
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new ResizeObserver(([entry]) => {
+      const { width, height } = entry.contentRect;
+      setContainerSize((prev) =>
+        prev.width === width && prev.height === height ? prev : { width, height }
+      );
+    });
+    observer.observe(el);
+    return () => observer.disconnect();
   }, []);
 
   useEffect(() => {
@@ -386,7 +391,7 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
     ctx.fill();
     ctx.stroke();
 
-  }, [skills, containerSize]);
+  }, [skills, containerSize, theme]);
 
   const getIconPosition = (index: number, total: number) => {
     const angle = (Math.PI * 2 * index) / total - Math.PI / 2;
@@ -447,14 +452,15 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
                   className={`${isMobile ? 'w-6 h-6' : isTablet ? 'w-7 h-7' : 'w-8 h-8'} rounded-full flex items-center justify-center mb-0.5 sm:mb-1`}
                   style={{ backgroundColor: `hsl(var(--primary) / 0.2)`, border: `1px solid hsl(var(--primary) / 0.4)` }}
                 >
-                  <Icon className={`${isMobile ? 'w-3 h-3' : isTablet ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} style={{ color: 'hsl(var(--primary))' }} />
+                  <Icon className={`${isMobile ? 'w-3 h-3' : isTablet ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} style={{ color: 'hsl(var(--primary))' }} aria-hidden="true" />
                 </div>
               )}
-              <span className={`
-                ${isMobile ? 'text-[8px] max-w-[45px]' : isTablet ? 'text-[9px] max-w-[50px]' : 'text-[10px] max-w-[60px]'}
-                text-center leading-tight"
+              {/* Labels were 8–10px, below what is comfortably readable; 10–12px
+                  still fits the chart's label ring. */}
+              <span
+                className={`${isMobile ? 'text-[10px] max-w-[52px]' : isTablet ? 'text-[11px] max-w-[60px]' : 'text-xs max-w-[72px]'} text-center leading-tight`}
                 style={{ color: 'hsl(var(--text-secondary))' }}
-              `}>
+              >
                 {skill.name.split('\n').map((line, i) => (
                   <span key={i} className="block">{line}</span>
                 ))}
@@ -469,6 +475,11 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
 
 export default function SkillsSection() {
   const t = useTranslations('Skills');
+  // Stable array identity, so the radar canvas isn't redrawn on unrelated renders.
+  const humanChartSkills = useMemo(
+    () => humanSkills.map((s) => ({ name: t(`human.${s.id}` as any), value: s.value, icon: s.icon })),
+    [t]
+  );
   return (
     <section className="relative py-12 overflow-hidden" id="skills" style={{ backgroundColor: 'hsl(var(--background))' }}>
 
@@ -516,7 +527,7 @@ export default function SkillsSection() {
             >
               <div className="absolute inset-0" style={{ background: 'linear-gradient(135deg, hsl(var(--primary-dark) / 0.2), hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.2))' }} />
               <div className="relative z-10">
-                <RadarChart skills={humanSkills.map(s => ({ name: t(`human.${s.id}` as any), value: s.value, icon: s.icon }))} title={t('humanTitle')} />
+                <RadarChart skills={humanChartSkills} title={t('humanTitle')} />
               </div>
             </motion.div>
 

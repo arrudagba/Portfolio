@@ -5,8 +5,14 @@ import { useEffect } from 'react';
 import * as THREE from 'three';
 import { useLoading } from '../../context/LoadingContext';
 
+// The model is Draco-compressed. The decoder is served from /public/draco (copied
+// from three/examples/jsm/libs/draco/gltf) instead of drei's default gstatic.com
+// CDN, which saves a third-party connection on the critical path.
+const MODEL_URL = '/boneco_compressed.glb';
+const DRACO_DECODER_PATH = '/draco/';
+
 export default function Model3D() {
-  const { scene } = useGLTF('/boneco_compressed.glb');
+  const { scene } = useGLTF(MODEL_URL, DRACO_DECODER_PATH);
   const { setIsLoading } = useLoading();
 
   useEffect(() => {
@@ -16,7 +22,7 @@ export default function Model3D() {
       scene.rotation.set(0, 0, 0);
 
       // Notify that loading is complete with a small delay for smooth reveal
-      setTimeout(() => setIsLoading(false), 500);
+      const timer = setTimeout(() => setIsLoading(false), 500);
 
       // Centralizar o modelo
       const box = new THREE.Box3().setFromObject(scene);
@@ -32,12 +38,13 @@ export default function Model3D() {
       const maxDim = Math.max(size.x, size.y, size.z);
       const scale = tamanhoDesejado / maxDim;
       scene.scale.multiplyScalar(scale);
+
+      return () => clearTimeout(timer);
     }
-  }, [scene]);
+  }, [scene, setIsLoading]);
 
   return scene ? <primitive object={scene} /> : null;
 }
 
 // Preload do modelo para melhor performance
-// Preload do modelo para melhor performance
-useGLTF.preload('/boneco_compressed.glb');
+useGLTF.preload(MODEL_URL, DRACO_DECODER_PATH);

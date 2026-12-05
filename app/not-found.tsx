@@ -1,16 +1,23 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Lottie from "lottie-react";
+import dynamic from "next/dynamic";
 import Link from "next/link";
-import error404Animation from "../public/404 error.json";
 import { useTranslations } from "next-intl";
+
+// The root not-found boundary is bundled with the layout on every route, so the
+// animation (lottie-web + its JSON, ~400 KB) is fetched only when a 404 renders.
+// The box keeps the animation's 373×162 aspect ratio so nothing shifts on load.
+const NotFoundAnimation = dynamic(() => import("./components/NotFoundAnimation"), {
+  ssr: false,
+  loading: () => <div style={{ aspectRatio: "373 / 162" }} />,
+});
 
 export default function NotFound() {
   const t = useTranslations('NotFound');
   return (
     <div 
-      className="min-h-screen flex flex-col items-center justify-center relative overflow-hidden"
+      className="min-h-svh flex flex-col items-center justify-center relative overflow-hidden"
       style={{ backgroundColor: 'hsl(var(--background))' }}
     >
       {/* Background decoration */}
@@ -30,7 +37,7 @@ export default function NotFound() {
             transition={{ duration: 0.5 }}
             className="w-full max-w-md mx-auto mb-8"
           >
-            <Lottie animationData={error404Animation} loop={true} />
+            <NotFoundAnimation />
           </motion.div>
 
           {/* Error Message */}
@@ -61,7 +68,7 @@ export default function NotFound() {
                 <Link
                   href="/"
                   className="inline-flex items-center gap-2 bg-[#47D7FF] hover:bg-[#20B8E8] px-8 py-3 rounded-full font-medium transition-colors"
-                  style={{ color: 'hsl(var(--background))' }}
+                  style={{ color: 'hsl(var(--on-primary))' }}
                 >
                   {t('backHome')}
                 </Link>
@@ -72,7 +79,7 @@ export default function NotFound() {
                 whileTap={{ scale: 0.95 }}
               >
                 <Link
-                  href="#contact"
+                  href="/#contact"
                   className="inline-flex items-center gap-2 border-2 border-[#47D7FF] hover:bg-[#47D7FF]/10 px-8 py-3 rounded-full font-medium transition-colors"
                   style={{ color: 'hsl(var(--text))' }}
                 >

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useMemo, useState, ReactNode } from "react";
 
 interface LoadingContextType {
     isLoading: boolean;
@@ -19,8 +19,14 @@ export function LoadingProvider({ children }: { children: ReactNode }) {
     const [progress, setProgress] = useState(0);
     const [showContent, setShowContent] = useState(false);
 
+    // State setters are stable, so consumers only re-render when a value changes.
+    const value = useMemo(
+        () => ({ isLoading, setIsLoading, progress, setProgress, showContent, setShowContent }),
+        [isLoading, progress, showContent]
+    );
+
     return (
-        <LoadingContext.Provider value={{ isLoading, setIsLoading, progress, setProgress, showContent, setShowContent }}>
+        <LoadingContext.Provider value={value}>
             {children}
         </LoadingContext.Provider>
     );

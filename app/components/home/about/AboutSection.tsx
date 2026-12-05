@@ -73,10 +73,10 @@ export default function AboutSection() {
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   className="px-8 py-3 rounded-full font-medium transition-colors inline-flex items-center gap-2"
-                  style={{ background: `linear-gradient(90deg, ${accent}, hsl(var(--primary-dark)))`, color: bg }}
+                  style={{ background: `linear-gradient(90deg, ${accent}, hsl(var(--primary-dark)))`, color: 'hsl(var(--on-primary))' }}
                 >
                   {t('discoverBtn')}
-                  <span className="text-xl">→</span>
+                  <span className="text-xl" aria-hidden="true">→</span>
                 </motion.a>
 
               </div>
@@ -101,6 +101,8 @@ export default function AboutSection() {
                       src="/assets/profile/portrait.jpg"
                       alt={t('imageAlt')}
                       fill
+                      // Container is max-w-md (448px) minus the 8px border on each side.
+                      sizes="(max-width: 480px) calc(100vw - 3rem), 432px"
                       className="object-cover"
                     />
                   </div>
@@ -113,7 +115,7 @@ export default function AboutSection() {
                   className="absolute -bottom-6 right-0 sm:-right-6 w-20 h-20 rounded-2xl flex items-center justify-center shadow-xl"
                   style={{ background: `linear-gradient(90deg, ${accent}, hsl(var(--primary-dark)))` }}
                 >
-                  <Code2 className="w-10 h-10" style={{ color: bg }} />
+                  <Code2 className="w-10 h-10" style={{ color: 'hsl(var(--on-primary))' }} aria-hidden="true" />
                 </motion.div>
               </div>
             </motion.div>

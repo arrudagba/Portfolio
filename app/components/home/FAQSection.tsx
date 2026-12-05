@@ -54,6 +54,8 @@ export default function FAQSection() {
                 {/* Question */}
                 <button
                   onClick={() => toggleFAQ(index)}
+                  aria-expanded={openIndex === index}
+                  aria-controls={`faq-answer-${index}`}
                   className="w-full px-6 py-5 flex items-center justify-between text-left transition-colors" style={{ backgroundColor: openIndex === index ? 'hsl(var(--surface))' : undefined }}
                 >
                   <div className="flex items-center gap-4">
@@ -67,15 +69,16 @@ export default function FAQSection() {
 
                   <div className="flex-shrink-0 ml-4">
                     {openIndex === index ? (
-                      <Minus className="w-5 h-5" style={{ color: 'hsl(var(--primary))' }} />
+                      <Minus className="w-5 h-5" style={{ color: 'hsl(var(--primary))' }} aria-hidden="true" />
                     ) : (
-                      <Plus className="w-5 h-5" style={{ color: 'hsl(var(--text-secondary))' }} />
+                      <Plus className="w-5 h-5" style={{ color: 'hsl(var(--text-secondary))' }} aria-hidden="true" />
                     )}
                   </div>
                 </button>
 
                 {/* Answer */}
                 <motion.div
+                  id={`faq-answer-${index}`}
                   initial={false}
                   animate={{
                     height: openIndex === index ? "auto" : 0,
@@ -85,7 +88,8 @@ export default function FAQSection() {
                   className="overflow-hidden"
                 >
                   <div className="px-6 pb-5 pl-[4.5rem]">
-                    <p className="leading-relaxed" style={{ color: 'hsl(var(--text-secondary))' }}>
+                    {/* Capped at a readable measure; at full width lines ran ~136 characters. */}
+                    <p className="leading-relaxed max-w-prose" style={{ color: 'hsl(var(--text-secondary))' }}>
                       {faq.answer}
                     </p>
                   </div>

@@ -11,8 +11,21 @@ import { Project } from "./projectsData";
 // would do nothing, so it is not rendered at all.
 const DESCRIPTION_CLAMP_CHARS = 110;
 
-export default function ProjectCard({ project, index }: { project: Project; index: number }) {
+export default function ProjectCard({
+  project,
+  index,
+  priority = false,
+  headingLevel = 2,
+}: {
+  project: Project;
+  index: number;
+  /** Only for cards visible on first paint; anything else must stay lazy. */
+  priority?: boolean;
+  /** Keeps the outline valid: h3 under a section h2, h2 directly under the page h1. */
+  headingLevel?: 2 | 3;
+}) {
   const t = useTranslations('Projects');
+  const Heading = headingLevel === 3 ? "h3" : "h2";
   const [expanded, setExpanded] = useState(false);
 
   const description: string = t(`items.${project.key}.description` as never);
@@ -51,7 +64,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           src={project.image}
           alt={`Screenshot of ${t(`items.${project.key}.title` as never)}`}
           fill
-          priority={index < 2}
+          priority={priority}
           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 600px"
           style={{
@@ -66,12 +79,12 @@ export default function ProjectCard({ project, index }: { project: Project; inde
       {/* Content */}
       <div className="relative z-10 p-6 sm:p-8">
         {/* Title */}
-        <h4
+        <Heading
           className="text-base sm:text-lg font-semibold mb-4 line-clamp-2 group-hover:text-[hsl(var(--primary))] transition-colors duration-300"
           style={{ color: "hsl(var(--text))" }}
         >
           {t(`items.${project.key}.title` as never)}
-        </h4>
+        </Heading>
 
         {/* Technology Tags */}
         <div className="flex flex-wrap gap-2 mb-4">
@@ -85,7 +98,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
                 borderColor: "hsl(var(--primary) / 0.3)",
               }}
             >
-              <Icon className="w-3.5 h-3.5" />
+              <Icon className="w-3.5 h-3.5" aria-hidden="true" />
               {name}
             </span>
           ))}
@@ -124,7 +137,7 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${t(`items.${project.key}.title` as never)} source code on GitHub`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border transition-transform duration-300 hover:scale-105"
               style={{
                 backgroundColor: "hsl(var(--background) / 0.6)",
                 color: "hsl(var(--text))",
@@ -142,10 +155,10 @@ export default function ProjectCard({ project, index }: { project: Project; inde
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`View ${t(`items.${project.key}.title` as never)} live demo`}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 hover:scale-105"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium transition-transform duration-300 hover:scale-105"
               style={{
                 backgroundColor: "hsl(var(--primary))",
-                color: "hsl(var(--background))",
+                color: "hsl(var(--on-primary))",
               }}
             >
               <ExternalLink className="w-4 h-4" aria-hidden="true" />

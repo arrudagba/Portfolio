@@ -87,11 +87,13 @@ const LightRays = ({
     let mesh;
     let program;
     let uniforms;
+    let updatePlacement = null;
+    let cancelled = false;
 
     const initializeWebGL = async () => {
       // Small delay to ensure container is ready
       await new Promise(resolve => setTimeout(resolve, 10));
-      if (!containerRef.current) return;
+      if (cancelled || !containerRef.current) return;
 
       renderer = new Renderer({
         dpr: Math.min(window.devicePixelRatio, 2),
@@ -239,7 +241,7 @@ void main() {
       mesh = new Mesh(gl, { geometry, program });
       meshRef.current = mesh;
 
-      const updatePlacement = () => {
+      updatePlacement = () => {
         if (!containerRef.current || !renderer) return;
 
         renderer.dpr = Math.min(window.devicePixelRatio, 2);
@@ -262,16 +264,24 @@ void main() {
     initializeWebGL();
 
     return () => {
-      window.removeEventListener('resize', null); // Simplified cleanup for event listener
-      // Note: We are keeping the actual WebGL context logic in place but ensuring cleanup
+      cancelled = true;
+      if (updatePlacement) window.removeEventListener('resize', updatePlacement);
+      if (animationIdRef.current) {
+        cancelAnimationFrame(animationIdRef.current);
+        animationIdRef.current = null;
+      }
       if (renderer) {
-        // Standard cleanup if component unmounts
         try {
-          // Optional: Force lose context if strictly necessary, but react unmount handles most element removal
+          // Do not call WEBGL_lose_context here: in testing it also took down the
+          // hero's three.js context (THREE.WebGLRenderer: Context Lost). Dropping
+          // the canvas lets the browser collect this context on its own.
           const canvas = renderer.gl.canvas;
           if (canvas && canvas.parentNode) canvas.parentNode.removeChild(canvas);
         } catch (e) { console.warn(e); }
       }
+      rendererRef.current = null;
+      meshRef.current = null;
+      uniformsRef.current = null;
     };
   }, []); // Run once on mount
 

@@ -27,14 +27,14 @@ export default function ProjectsSection() {
             viewport={{ once: true }}
             className="text-center mb-10 sm:mb-14"
           >
-            <h3
+            <h2
               className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-3"
               style={{ color: "hsl(var(--text))" }}
             >
               {t('titleSelected')} <span className="text-transparent bg-clip-text bg-gradient-to-r from-[hsl(var(--primary))] via-[hsl(var(--primary-dark))] to-[hsl(var(--accent))]">{t('titleAccent')}</span>
-            </h3>
+            </h2>
             <p
-              className="max-w-2xl mx-auto text-base sm:text-lg"
+              className="max-w-2xl mx-auto text-base sm:text-lg text-pretty"
               style={{ color: "hsl(var(--text-secondary))" }}
             >
               {t('subtitle')}
@@ -44,7 +44,8 @@ export default function ProjectsSection() {
           {/* Projects Grid */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8">
             {featuredProjects.map((project, index) => (
-              <ProjectCard key={project.key} project={project} index={index} />
+              // Below the fold on the landing page: no priority, h3 under the section's h2.
+              <ProjectCard key={project.key} project={project} index={index} headingLevel={3} />
             ))}
           </div>
 
@@ -60,7 +61,7 @@ export default function ProjectsSection() {
               className="inline-flex items-center gap-2 px-8 py-3 rounded-full font-medium transition-transform duration-300 hover:scale-105"
               style={{
                 background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))',
-                color: 'hsl(var(--background))',
+                color: 'hsl(var(--on-primary))',
               }}
             >
               {t('viewMore')}

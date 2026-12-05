@@ -36,7 +36,9 @@ export default function PostBody({ html, style }: { html: string; style?: CSSPro
       // An image inside a link belongs to the link, not to the lightbox.
       if (target.closest("a")) return;
       event.preventDefault();
-      setOpen({ src: target.currentSrc || target.src, alt: target.alt });
+      // data-full holds the original file (the inline image is a resized copy from
+      // the optimizer), so zooming in shows full resolution.
+      setOpen({ src: target.dataset.full || target.currentSrc || target.src, alt: target.alt });
     }
 
     container.addEventListener("click", handleClick);

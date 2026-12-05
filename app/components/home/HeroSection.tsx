@@ -7,7 +7,6 @@ import { FaMastodon } from "react-icons/fa";
 import { useTheme } from "@/app/context/ThemeContext";
 import CountUp from "react-countup";
 import dynamic from 'next/dynamic';
-import scrolldownAnimation from "../../../public/scrolldown.json";
 import { useTranslations } from "next-intl";
 
 const Scene3D = dynamic(() => import("../3d/Scene3D"), {
@@ -15,7 +14,7 @@ const Scene3D = dynamic(() => import("../3d/Scene3D"), {
   loading: () => <div className="w-[300px] h-[300px] rounded-full bg-transparent" />,
 });
 
-const Lottie = dynamic(() => import("lottie-react"), { ssr: false });
+const ScrollDownAnimation = dynamic(() => import("./ScrollDownAnimation"), { ssr: false });
 
 
 function Stat({ value, label, suffix = "", start }: { value: number; label: string; suffix?: string; start: boolean }) {
@@ -27,7 +26,7 @@ function Stat({ value, label, suffix = "", start }: { value: number; label: stri
       >
         {start ? <CountUp end={value} duration={4} suffix={suffix} /> : <span>0{suffix}</span>}
       </span>
-      <span className="text-sm text-gray-400 text-left leading-tight max-w-[100px]">{label}</span>
+      <span className="text-sm text-left leading-tight max-w-[100px]" style={{ color: "hsl(var(--text-secondary))" }}>{label}</span>
     </div>
   );
 }
@@ -41,21 +40,26 @@ export default function HeroSection() {
   const { setIsLoading, showContent } = useLoading();
 
   useEffect(() => {
-    // Only load 3D scene on desktop devices
-    const checkIsDesktop = () => {
-      const desktop = window.innerWidth >= 1024;
-      setIsDesktop(desktop);
+    // Only load the 3D scene on desktop (the lg breakpoint). matchMedia fires only
+    // when the breakpoint is crossed, not on every resize event.
+    const query = window.matchMedia('(min-width: 1024px)');
+    let timer: ReturnType<typeof setTimeout> | undefined;
 
-      // If mobile, we aren't loading the 3D model, so we can dismiss the loader
-      if (!desktop) {
-        setTimeout(() => setIsLoading(false), 1000);
+    const update = () => {
+      setIsDesktop(query.matches);
+      // On mobile the 3D model isn't loaded, so nothing else dismisses the loader
+      if (!query.matches) {
+        clearTimeout(timer);
+        timer = setTimeout(() => setIsLoading(false), 1000);
       }
     };
 
-    checkIsDesktop();
-    window.addEventListener('resize', checkIsDesktop);
-
-    return () => window.removeEventListener('resize', checkIsDesktop);
+    update();
+    query.addEventListener('change', update);
+    return () => {
+      query.removeEventListener('change', update);
+      clearTimeout(timer);
+    };
   }, [setIsLoading]);
 
   const { theme } = useTheme();
@@ -113,7 +117,7 @@ export default function HeroSection() {
                   onHoverStart={() => setIsTimelineHovered(true)}
                   onHoverEnd={() => setIsTimelineHovered(false)}
                   className="px-6 py-3 rounded-full font-medium transition-colors flex items-center gap-2 whitespace-nowrap"
-                  style={{ backgroundColor: buttonBg, color: bg }}
+                  style={{ backgroundColor: buttonBg, color: theme === 'light' ? buttonText : bg }}
                 >
                   <motion.div
                     animate={isTimelineHovered ? {
@@ -126,7 +130,7 @@ export default function HeroSection() {
                       ease: "easeInOut"
                     }}
                   >
-                    <Briefcase className="w-4 h-4" />
+                    <Briefcase aria-hidden="true" className="w-4 h-4" />
                   </motion.div>
                   {t('timeline')}
                 </motion.a>
@@ -141,7 +145,7 @@ export default function HeroSection() {
                     whileTap={{ scale: 0.95 }}
                     className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <Github className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
+                    <Github aria-hidden="true" className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--on-primary))]" />
                   </motion.a>
                   <motion.a
                     href="https://www.linkedin.com/in/arrudagba/"
@@ -151,7 +155,7 @@ export default function HeroSection() {
                     whileTap={{ scale: 0.95 }}
                     className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <Linkedin className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
+                    <Linkedin aria-hidden="true" className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--on-primary))]" />
                   </motion.a>
                   <motion.a
                     href="mailto:arrudagbadev@gmail.com"
@@ -159,7 +163,7 @@ export default function HeroSection() {
                     whileTap={{ scale: 0.95 }}
                     className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <Mail className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
+                    <Mail aria-hidden="true" className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--on-primary))]" />
                   </motion.a>
                   <motion.a
                     href="https://mastodon.social/@arrudagba"
@@ -169,7 +173,7 @@ export default function HeroSection() {
                     whileTap={{ scale: 0.95 }}
                     className="group w-11 h-11 rounded-full border flex items-center justify-center transition-colors bg-[hsl(var(--surface))] border-[hsl(var(--text-secondary))] hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
                   >
-                    <FaMastodon className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--background))]" />
+                    <FaMastodon aria-hidden="true" className="w-5 h-5 transition-colors text-[hsl(var(--primary))] group-hover:text-[hsl(var(--on-primary))]" />
                   </motion.a>
                 </div>
               </div>
@@ -240,7 +244,8 @@ export default function HeroSection() {
                   transition={{ delay: 1, duration: 0.5 }}
                   className="w-5 h-5"
                 >
-                  <Lottie animationData={scrolldownAnimation} loop={true} />
+                  {/* This column is hidden below lg, so the player is never fetched on mobile. */}
+                  {isDesktop && <ScrollDownAnimation />}
                 </motion.div>
               </div>
             </motion.div>

@@ -19,9 +19,13 @@ export default function Footer() {
 
           {/* Left - Logo & Name */}
           <div className="flex items-center gap-3">
+            {/* eslint-disable-next-line @next/next/no-img-element -- tiny theme-swapped SVG */}
             <img
               src={theme === 'dark' ? '/logo-bright.svg' : '/logo-dark.svg'}
               alt="GA Logo"
+              width={51}
+              height={32}
+              loading="lazy"
               className="h-8 w-auto"
             />
             <div>
@@ -47,7 +51,7 @@ export default function Footer() {
               className="w-10 h-10 rounded-full bg-white/10 border-2 flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
               style={{ color: 'hsl(var(--text))', borderColor: theme === 'light' ? 'hsl(var(--text-secondary) / 0.3)' : 'rgba(255, 255, 255, 0.2)' }}
             >
-              <Github className="w-5 h-5" />
+              <Github className="w-5 h-5" aria-hidden="true" />
             </a>
             <a
               href="https://www.linkedin.com/in/arrudagba/"
@@ -57,7 +61,7 @@ export default function Footer() {
               className="w-10 h-10 rounded-full bg-white/10 border-2 flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
               style={{ color: 'hsl(var(--text))', borderColor: theme === 'light' ? 'hsl(var(--text-secondary) / 0.3)' : 'rgba(255, 255, 255, 0.2)' }}
             >
-              <Linkedin className="w-5 h-5" />
+              <Linkedin className="w-5 h-5" aria-hidden="true" />
             </a>
             <a
               href="mailto:arrudagbadev@gmail.com"
@@ -65,7 +69,7 @@ export default function Footer() {
               className="w-10 h-10 rounded-full bg-white/10 border-2 flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
               style={{ color: 'hsl(var(--text))', borderColor: theme === 'light' ? 'hsl(var(--text-secondary) / 0.3)' : 'rgba(255, 255, 255, 0.2)' }}
             >
-              <Mail className="w-5 h-5" />
+              <Mail className="w-5 h-5" aria-hidden="true" />
             </a>
             <a
               href="https://mastodon.social/@arrudagba"
@@ -75,7 +79,7 @@ export default function Footer() {
               className="w-10 h-10 rounded-full bg-white/10 border-2 flex items-center justify-center transition-colors hover:bg-[hsl(var(--primary))] hover:border-[hsl(var(--primary))]"
               style={{ color: 'hsl(var(--text))', borderColor: theme === 'light' ? 'hsl(var(--text-secondary) / 0.3)' : 'rgba(255, 255, 255, 0.2)' }}
             >
-              <FaMastodon className="w-5 h-5" />
+              <FaMastodon className="w-5 h-5" aria-hidden="true" />
             </a>
           </div>
         </div>

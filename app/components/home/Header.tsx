@@ -157,17 +157,16 @@ export default function Header() {
         return;
       }
 
-      // Verificar qual seção está visível
+      // Seção ativa = a última cujo topo já passou. Assim o indicador não fica
+      // preso numa seção antiga ao pular rápido ou ao chegar no FAQ/CTA/rodapé.
+      let current: string | null = null;
       for (const sectionId of sections) {
         const element = document.getElementById(sectionId);
-        if (element) {
-          const { offsetTop, offsetHeight } = element;
-          if (scrollPosition >= offsetTop && scrollPosition < offsetTop + offsetHeight) {
-            setActiveSection(`#${sectionId}`);
-            return;
-          }
+        if (element && scrollPosition >= element.offsetTop) {
+          current = `#${sectionId}`;
         }
       }
+      if (current) setActiveSection(current);
     };
 
     const handleScroll = () => {
@@ -219,7 +218,7 @@ export default function Header() {
         <div className="container mx-auto px-4 sm:px-6 lg:px-12">
           <div className="max-w-7xl mx-auto">
             <nav
-              className={`transition-all duration-300 rounded-t-none rounded-b-2xl ${scrolled
+              className={`transition-[background-color,box-shadow,backdrop-filter] duration-300 rounded-t-none rounded-b-2xl ${scrolled
                   ? 'backdrop-blur-md shadow-[0_2px_8px_rgba(0,0,0,0.3)]'
                   : 'shadow-[0_2px_8px_rgba(0,0,0,0.2)]'
                 }`}
@@ -231,10 +230,13 @@ export default function Header() {
             >
               <div className="px-6 py-4 flex items-center justify-between">
                 {/* Logo */}
-                <Link href="/" className="flex items-center">
+                <Link href="/" className="flex items-center" aria-label="Gabriel Arruda — home">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- tiny theme-swapped SVG */}
                   <img
                     src={theme === 'dark' ? '/logo-bright.svg' : '/logo-dark.svg'}
                     alt="GA Logo"
+                    width={63}
+                    height={40}
                     className="h-10 w-auto"
                   />
                 </Link>
@@ -277,13 +279,14 @@ export default function Header() {
                   {/* Language Toggle */}
                   <button
                     onClick={handleLanguageSwitch}
-                    className="w-10 h-10 rounded-full border flex items-center justify-center transition-colors font-semibold text-xs"
+                    className="w-10 h-10 rounded-full border flex items-center justify-center transition-colors font-semibold text-xs hover:border-[hsl(var(--primary))]"
                     style={{
                       backgroundColor: 'hsl(var(--surface))',
                       borderColor: 'hsl(var(--text-secondary) / 0.2)',
                       color: 'hsl(var(--text))'
                     }}
-                    aria-label="Toggle language"
+                    aria-label={`${locale === "en" ? "EN" : "PT"} — switch language`}
+                    title="Switch language"
                   >
                     {locale === "en" ? "EN" : "PT"}
                   </button>
@@ -291,7 +294,7 @@ export default function Header() {
                   {/* Theme Toggle */}
                   <button
                     onClick={toggleTheme}
-                    className="w-10 h-10 rounded-full border flex items-center justify-center transition-colors"
+                    className="w-10 h-10 rounded-full border flex items-center justify-center transition-colors hover:border-[hsl(var(--primary))]"
                     style={{
                       backgroundColor: 'hsl(var(--surface))',
                       borderColor: 'hsl(var(--text-secondary) / 0.2)',
@@ -299,9 +302,9 @@ export default function Header() {
                     aria-label="Toggle theme"
                   >
                     {theme === 'dark' ? (
-                      <Sun className="w-5 h-5 text-yellow-300" />
+                      <Sun className="w-5 h-5 text-yellow-300" aria-hidden="true" />
                     ) : (
-                      <Moon className="w-5 h-5" style={{ color: 'hsl(var(--text-secondary))' }} />
+                      <Moon className="w-5 h-5" style={{ color: 'hsl(var(--text-secondary))' }} aria-hidden="true" />
                     )}
                   </button>
 
@@ -311,7 +314,7 @@ export default function Header() {
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className="hidden md:inline-flex px-6 py-2 rounded-full font-medium transition-colors"
-                    style={{ background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))', color: 'hsl(var(--background))' }}
+                    style={{ background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))', color: 'hsl(var(--on-primary))' }}
                   >
                     {t('resume')}
                   </motion.a>
@@ -336,11 +339,13 @@ export default function Header() {
                       borderColor: 'hsl(var(--text-secondary) / 0.2)',
                     }}
                     aria-label="Toggle menu"
+                    aria-expanded={mobileMenuOpen}
+                    aria-controls="mobile-menu"
                   >
                     {mobileMenuOpen ? (
-                      <X className="w-5 h-5" style={{ color: 'hsl(var(--text))' }} />
+                      <X className="w-5 h-5" style={{ color: 'hsl(var(--text))' }} aria-hidden="true" />
                     ) : (
-                      <Menu className="w-5 h-5" style={{ color: 'hsl(var(--text))' }} />
+                      <Menu className="w-5 h-5" style={{ color: 'hsl(var(--text))' }} aria-hidden="true" />
                     )}
                   </button>
                 </div>
@@ -354,10 +359,11 @@ export default function Header() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            id="mobile-menu"
             initial={{ x: '100%' }}
-            animate={{ x: 0 }}
-            exit={{ x: '100%' }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
+            animate={{ x: 0, transition: { type: 'spring', stiffness: 300, damping: 30 } }}
+            // Closing gets out of the way faster than opening.
+            exit={{ x: '100%', transition: { duration: 0.2, ease: [0.7, 0, 0.84, 0] } }}
             className="fixed inset-0 z-40 md:hidden overflow-y-auto overscroll-contain"
             style={{ backgroundColor: 'hsl(var(--background))' }}
           >
@@ -404,7 +410,7 @@ export default function Header() {
                   transition={{ delay: 0.5 }}
                   href="/resume.pdf"
                   className="w-full py-4 rounded-full font-medium text-center text-lg"
-                  style={{ background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))', color: 'hsl(var(--background))' }}
+                  style={{ background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))', color: 'hsl(var(--on-primary))' }}
                 >
                   {t('resume')}
                 </motion.a>

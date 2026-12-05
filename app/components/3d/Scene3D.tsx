@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from '@react-three/fiber';
 import { OrbitControls } from '@react-three/drei';
-import { Suspense, useRef, useEffect } from 'react';
+import { Suspense, useRef, useEffect, useState } from 'react';
 import Model3D from './Model3D';
 import * as THREE from 'three';
 
@@ -47,12 +47,25 @@ import { useTheme } from "@/app/context/ThemeContext";
 
 export default function Scene3D() {
   const { theme } = useTheme();
+  const containerRef = useRef<HTMLDivElement>(null);
+  // The canvas re-renders every frame for the auto-rotation. Once the hero is
+  // scrolled out of view that work is invisible, so the loop is paused.
+  const [inView, setInView] = useState(true);
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(([entry]) => setInView(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   const grad = theme === 'light'
     ? 'linear-gradient(to top, hsl(var(--primary)) 0%, rgba(131,197,216,0) 70%, hsl(var(--background)) 30%)'
     : 'linear-gradient(to top, hsl(var(--primary)) 0%, rgba(14,165,208,0) 70%, hsl(var(--background)) 30%)';
   const mainLight = 'hsl(var(--primary))';
   return (
-    <div style={{
+    <div ref={containerRef} style={{
       borderRadius: '50%',
       overflow: 'hidden',
       margin: '0 auto',
@@ -66,6 +79,7 @@ export default function Scene3D() {
         style={{ background: 'transparent' }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, 2]}
+        frameloop={inView ? 'always' : 'never'}
       >
         <ambientLight intensity={0.3} />
         {/* Luz principal adaptada ao tema */}

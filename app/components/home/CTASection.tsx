@@ -19,7 +19,8 @@ export default function CTASection() {
   const titleColor = theme === 'light' ? 'hsl(var(--title))' : 'hsl(var(--text))';
   const specialColor = 'hsl(var(--primary))';
   const buttonBg = theme === 'light' ? '#83C5D8' : '#47D7FF';
-  const buttonText = theme === 'light' ? '#ffffff' : '#000000';
+  // Light theme uses the --button-text token (black): white on #83C5D8 is only 1.9:1.
+  const buttonText = theme === 'light' ? 'hsl(var(--button-text))' : '#000000';
   const textColor = 'hsl(var(--text))';
   const textSecondary = 'hsl(var(--text-secondary))';
   const surface = 'hsl(var(--surface))';
@@ -81,7 +82,7 @@ export default function CTASection() {
                   className="inline-flex items-center gap-2 backdrop-blur-sm border rounded-full px-6 py-2 mb-8"
                   style={{ backgroundColor: surface, borderColor: surface }}
                 >
-                  <Sparkles className="w-4 h-4" style={{ color: specialColor }} />
+                  <Sparkles className="w-4 h-4" style={{ color: specialColor }} aria-hidden="true" />
                   <span className="font-medium" style={{ color: textColor }}>{t('available')}</span>
                 </motion.div>
 
@@ -103,7 +104,7 @@ export default function CTASection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: 0.4 }}
-                  className="text-lg lg:text-xl mb-10 max-w-2xl mx-auto"
+                  className="text-lg lg:text-xl mb-10 max-w-2xl mx-auto text-pretty"
                   style={{ color: textSecondary }}
                 >
                   {t('subtitle')}
@@ -119,11 +120,11 @@ export default function CTASection() {
                     href="mailto:arrudagbadev@gmail.com"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    className="inline-flex items-center gap-3 px-10 py-4 rounded-full font-semibold text-lg shadow-2xl transition-all"
+                    className="inline-flex items-center gap-3 px-10 py-4 rounded-full font-semibold text-lg shadow-2xl"
                     style={{ backgroundColor: buttonBg, color: buttonText }}
                   >
                     {t('contact')}
-                    <ArrowRight className="w-5 h-5" />
+                    <ArrowRight className="w-5 h-5" aria-hidden="true" />
                   </motion.a>
                 </motion.div>
 

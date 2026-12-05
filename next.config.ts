@@ -17,10 +17,21 @@ const nextConfig: NextConfig = {
   pageExtensions: ['ts', 'tsx', 'md', 'mdx'],
   transpilePackages: ['three'],
   poweredByHeader: false,
+  images: {
+    // AVIF first, WebP as the fallback: the project screenshots and the blog
+    // images are large PNGs, and both formats cut them several times over.
+    formats: ['image/avif', 'image/webp'],
+  },
   async headers() {
     return [
       {
         source: '/:file(.*\\.glb)',
+        headers: [{ key: 'Cache-Control', value: MODEL_CACHE }],
+      },
+      {
+        // Draco decoder for the 3D model (copied from three/examples). It only
+        // changes with a three.js upgrade, so it shares the model's long TTL.
+        source: '/draco/:path*',
         headers: [{ key: 'Cache-Control', value: MODEL_CACHE }],
       },
       {
