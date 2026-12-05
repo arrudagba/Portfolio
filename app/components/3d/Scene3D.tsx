@@ -51,6 +51,11 @@ export default function Scene3D() {
   // The canvas re-renders every frame for the auto-rotation. Once the hero is
   // scrolled out of view that work is invisible, so the loop is paused.
   const [inView, setInView] = useState(true);
+  // Without GPU compositing (blocklisted drivers, VMs, headless browsers) every
+  // WebGL frame is read back to the CPU on the main thread (~250ms per frame in
+  // testing), which freezes the page. There the model is drawn on demand (still
+  // draggable) instead of spinning continuously. Machines with a GPU are unaffected.
+  const [softwareGl, setSoftwareGl] = useState(false);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -79,7 +84,13 @@ export default function Scene3D() {
         style={{ background: 'transparent' }}
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, 2]}
-        frameloop={inView ? 'always' : 'never'}
+        frameloop={!inView ? 'never' : softwareGl ? 'demand' : 'always'}
+        onCreated={({ gl }) => {
+          const ctx = gl.getContext();
+          const info = ctx.getExtension('WEBGL_debug_renderer_info');
+          const renderer = info ? String(ctx.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+          if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer)) setSoftwareGl(true);
+        }}
       >
         <ambientLight intensity={0.3} />
         {/* Luz principal adaptada ao tema */}
