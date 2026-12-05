@@ -13,12 +13,14 @@ export default function Home() {
   return (
     <>
       <Header />
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <FAQSection />
-      <CTASection />
+      <main id="main" tabIndex={-1}>
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <FAQSection />
+        <CTASection />
+      </main>
       <Footer />
     </>
   );

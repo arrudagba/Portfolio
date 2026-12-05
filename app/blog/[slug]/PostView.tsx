@@ -149,7 +149,7 @@ export default function PostView({ initialPost }: { initialPost: PostData }) {
 
       {/* .page-enter (globals.css): the same fade, in CSS, so the server-rendered
           post shows from the first paint instead of after hydration. */}
-      <main className="page-enter min-h-svh">
+      <main id="main" tabIndex={-1} className="page-enter min-h-svh">
         <article className="w-full max-w-3xl mx-auto px-4 sm:px-6 pt-10 sm:pt-14 pb-16">
           {/* Post header */}
           <header className="mb-10">

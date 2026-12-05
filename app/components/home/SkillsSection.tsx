@@ -455,10 +455,10 @@ function RadarChart({ skills, title }: { skills: Skill[]; title: string }) {
                   <Icon className={`${isMobile ? 'w-3 h-3' : isTablet ? 'w-3.5 h-3.5' : 'w-4 h-4'}`} style={{ color: 'hsl(var(--primary))' }} aria-hidden="true" />
                 </div>
               )}
-              {/* Labels were 8–10px, below what is comfortably readable; 10–12px
+              {/* Labels were 8–10px, below what is comfortably readable; 11–13px
                   still fits the chart's label ring. */}
               <span
-                className={`${isMobile ? 'text-[10px] max-w-[52px]' : isTablet ? 'text-[11px] max-w-[60px]' : 'text-xs max-w-[72px]'} text-center leading-tight`}
+                className={`${isMobile ? 'text-[11px] max-w-[56px]' : isTablet ? 'text-xs max-w-[64px]' : 'text-[13px] max-w-[76px]'} text-center leading-tight`}
                 style={{ color: 'hsl(var(--text-secondary))' }}
               >
                 {skill.name.split('\n').map((line, i) => (

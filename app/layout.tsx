@@ -3,7 +3,7 @@ import './globals.css';
 import { ThemeProvider } from './context/ThemeContext';
 import { JetBrains_Mono, Roboto } from 'next/font/google';
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getLocale } from 'next-intl/server';
+import { getMessages, getLocale, getTranslations } from 'next-intl/server';
 import { LoadingProvider } from './context/LoadingContext';
 import MotionProvider from './components/MotionProvider';
 import Preloader from './components/Preloader';
@@ -50,6 +50,7 @@ export default async function RootLayout({
 }>) {
   const locale = await getLocale();
   const messages = await getMessages();
+  const t = await getTranslations('Common');
 
   return (
     // The pre-paint script below sets data-theme / data-preloader on <html> before
@@ -73,6 +74,11 @@ if(sessionStorage.getItem('preloader-seen')==='1'){document.documentElement.setA
         />
       </head>
       <body style={{ margin: 0, padding: 0 }}>
+        {/* First stop for keyboard and screen-reader users: jumps past the
+            navigation to the page's <main id="main">. Off-screen until focused. */}
+        <a href="#main" className="skip-link">
+          {t('skipToContent')}
+        </a>
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <LoadingProvider>

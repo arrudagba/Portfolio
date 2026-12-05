@@ -1,4 +1,7 @@
 {
+    "Common": {
+        "skipToContent": "Pular para o conteúdo"
+    },
     "Header": {
         "home": "Início",
         "about": "Sobre Mim",

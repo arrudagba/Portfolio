@@ -151,7 +151,7 @@ export default function CareerTimeline() {
                     {item.bullets.map((b, j) => (
                       <li
                         key={j}
-                        className="text-sm leading-relaxed"
+                        className="text-sm sm:text-base leading-relaxed"
                         style={{ color: "hsl(var(--text-secondary))" }}
                       >
                         {b}

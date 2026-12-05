@@ -16,7 +16,9 @@ const NotFoundAnimation = dynamic(() => import("./components/NotFoundAnimation")
 export default function NotFound() {
   const t = useTranslations('NotFound');
   return (
-    <div 
+    <main
+      id="main"
+      tabIndex={-1}
       className="min-h-svh flex flex-col items-center justify-center relative overflow-hidden"
       style={{ backgroundColor: 'hsl(var(--background))' }}
     >
@@ -136,6 +138,6 @@ export default function NotFound() {
 
         </div>
       </div>
-    </div>
+    </main>
   );
 }

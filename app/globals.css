@@ -138,6 +138,29 @@ a, button, label, input[type="checkbox"] {
   touch-action: manipulation;
 }
 
+/* Skip link: off-screen until it receives keyboard focus. */
+.skip-link {
+  position: fixed;
+  top: 1rem;
+  left: 1rem;
+  z-index: 10000;
+  padding: 0.75rem 1.25rem;
+  border-radius: 9999px;
+  background-color: hsl(var(--primary));
+  color: hsl(var(--on-primary));
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* <main> receives focus from the skip link; it is not a control, so no ring. */
+main:focus {
+  outline: none;
+}
+
 /* Preloader already played this session: hide the overlay before first paint and
    neutralize the entry animations so content is visible without waiting for hydration. */
 html[data-preloader="skip"] #preloader {

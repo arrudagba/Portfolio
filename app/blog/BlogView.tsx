@@ -113,6 +113,8 @@ export default function BlogView({ initialPosts }: { initialPosts: Post[] }) {
     // .page-enter (globals.css) is the old framer fade, in CSS: it starts on the
     // first paint of the server HTML instead of waiting for hydration.
     <main
+      id="main"
+      tabIndex={-1}
       className="page-enter flex flex-col items-center justify-center pt-16 min-h-[calc(100vh-3rem)]"
       style={{ backgroundColor: theme === 'dark' ? '#141313' : '#ffffff' }}
     >
@@ -355,7 +357,7 @@ export default function BlogView({ initialPosts }: { initialPosts: Post[] }) {
                             {post.languages.map((lang) => (
                               <span
                                 key={lang}
-                                className="px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase border"
+                                className="px-2 py-0.5 rounded-full text-xs font-semibold uppercase border"
                                 style={{
                                   color: theme === 'dark' ? '#A5A5A5' : '#6B7280',
                                   borderColor: theme === 'dark' ? '#3f3f3f' : '#d4d4d8',

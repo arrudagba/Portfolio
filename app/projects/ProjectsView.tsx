@@ -30,6 +30,8 @@ export default function ProjectsView() {
     <>
       <Header />
       <main
+        id="main"
+        tabIndex={-1}
         className="min-h-svh"
         style={{ backgroundColor: 'hsl(var(--background))', color: 'hsl(var(--text))' }}
       >
