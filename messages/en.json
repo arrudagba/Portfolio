@@ -102,6 +102,10 @@
         "readMore": "Read more",
         "readLess": "Read less",
         "items": {
+            "duxton": {
+                "title": "Duxton Website",
+                "description": "Corporate website and catalog for Duxton, a road signaling factory (road studs, raised pavement markers, lane separators and hybrid signals). The site presents the products with technical data sheets, an adhesive calculator, applications by road type and a hybrid signals page with a day and night simulation. It was also optimized for performance and to show up in search engines and AI answers."
+            },
             "convertkiller": {
                 "title": "ConvertKiller - File Conversion & Compression Tool",
                 "description": "Private, open-source file converter running entirely in the browser via WebAssembly"

@@ -9,6 +9,8 @@ import {
   SiPython,
   SiDjango,
   SiMysql,
+  SiFramer,
+  SiGreensock,
 } from "react-icons/si";
 import { TbBrandRust } from "react-icons/tb";
 import { IconType } from "react-icons";
@@ -28,6 +30,19 @@ const HOME_PROJECT_LIMIT = 4;
 
 export const projects: Project[] = [
   {
+    key: "duxton",
+    technologies: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "Motion", icon: SiFramer },
+      { name: "GSAP", icon: SiGreensock },
+    ],
+    image: "/assets/projects/duxton.jpg",
+    demo: "https://duxton.com.br",
+    featured: true,
+  },
+  {
     key: "portfolio",
     technologies: [
       { name: "Next.js", icon: SiNextdotjs },
@@ -36,7 +51,6 @@ export const projects: Project[] = [
     ],
     image: "/assets/projects/portfolio.png",
     github: "https://github.com/arrudagba/Portfolio",
-    featured: true,
   },
     {
     key: "arethusa",
