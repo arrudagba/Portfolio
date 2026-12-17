@@ -45,9 +45,9 @@
         "freelanceRole": "Desenvolvedor de Software Freelance",
         "freelanceBullets": [
             "Duxton: site institucional e catálogo de produtos de uma fábrica de sinalização viária, com fichas técnicas, calculadora de cola e simulação de dia e noite",
-            "Dropaí: site e sistema de gestão de campeonatos para uma empresa de eventos de surfe, com inscrições, ranking e pagamentos pelo Mercado Pago",
             "Arethusa: loja online de uma marca de joias, da vitrine de produtos ao checkout com gateway de pagamento",
-            "CASCO: site oficial do clube de cibersegurança da PUC-Rio, com eventos, recursos e conteúdo da comunidade"
+            "CASCO: site oficial do clube de cibersegurança da PUC-Rio, com eventos, recursos e conteúdo da comunidade",
+            "Dropaí: site e sistema de gestão de campeonatos para uma empresa de eventos de surfe, com inscrições, ranking e pagamentos pelo Mercado Pago"
         ],
         "pucPeriod": "Mar 2023 - Presente",
         "pucRole": "Bacharelado em Ciência da Computação",

@@ -44,19 +44,6 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    key: "dropai",
-    technologies: [
-      { name: "Next.js", icon: SiNextdotjs },
-      { name: "TypeScript", icon: SiTypescript },
-      { name: "Tailwind", icon: SiTailwindcss },
-      { name: "Motion", icon: SiFramer },
-      { name: "Mercado Pago", icon: SiMercadopago },
-    ],
-    image: "/assets/projects/dropai.jpg",
-    demo: "https://dropai-smh.com.br",
-    featured: true,
-  },
-    {
     key: "arethusa",
     technologies: [
       { name: "Next.js", icon: SiNextdotjs },
@@ -81,17 +68,16 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    key: "convertkiller",
+    key: "dropai",
     technologies: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "TypeScript", icon: SiTypescript },
       { name: "Tailwind", icon: SiTailwindcss },
-      { name: "WASM", icon: SiWebassembly },
-      { name: "Rust", icon: SiRust },
+      { name: "Motion", icon: SiFramer },
+      { name: "Mercado Pago", icon: SiMercadopago },
     ],
-    image: "/assets/projects/convertkiller.png",
-    demo: "https://convert-killer.vercel.app",
-    github: "https://github.com/arrudagba/ConvertKiller",
+    image: "/assets/projects/dropai.jpg",
+    demo: "https://dropai-smh.com.br",
     featured: true,
   },
   {
@@ -103,6 +89,20 @@ export const projects: Project[] = [
     ],
     image: "/assets/projects/portfolio.png",
     github: "https://github.com/arrudagba/Portfolio",
+    featured: true,
+  },
+  {
+    key: "convertkiller",
+    technologies: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
+      { name: "WASM", icon: SiWebassembly },
+      { name: "Rust", icon: SiRust },
+    ],
+    image: "/assets/projects/convertkiller.png",
+    demo: "https://convert-killer.vercel.app",
+    github: "https://github.com/arrudagba/ConvertKiller",
     featured: true,
   },
   {
