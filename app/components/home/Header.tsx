@@ -30,6 +30,7 @@ export default function Header() {
 
   const t = useTranslations('Header');
   const locale = useLocale();
+  const resumeHref = locale === "en" ? "/gabriel_arruda_cv.pdf" : "/gabriel_arruda_curriculo.pdf";
   const { showContent } = useLoading();
 
   const handleLanguageSwitch = async () => {
@@ -310,7 +311,7 @@ export default function Header() {
 
                   {/* Resume Button - Desktop */}
                   <motion.a
-                    href="/resume.pdf"
+                    href={resumeHref}
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
                     className="hidden md:inline-flex px-6 py-2 rounded-full font-medium transition-colors"
@@ -408,7 +409,7 @@ export default function Header() {
                   initial={{ opacity: 0, y: 20 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.5 }}
-                  href="/resume.pdf"
+                  href={resumeHref}
                   className="w-full py-4 rounded-full font-medium text-center text-lg"
                   style={{ background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))', color: 'hsl(var(--on-primary))' }}
                 >
