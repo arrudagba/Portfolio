@@ -43,6 +43,12 @@
         "vizoRole": "Junior Full-stack Developer",
         "freelancePeriod": "Nov 2023 - Present",
         "freelanceRole": "Freelance Software Developer",
+        "freelanceBullets": [
+            "Duxton: corporate website and product catalog for a road signaling factory, with technical data sheets, an adhesive calculator and a day-and-night simulation",
+            "Dropaí: website and championship management system for a surf events company, with registrations, rankings and payments via Mercado Pago",
+            "Arethusa: online store for a jewelry brand, covering the product showcase and checkout through a payment gateway",
+            "CASCO: official website for PUC-Rio's cybersecurity club, with events, resources and community content"
+        ],
         "pucPeriod": "Mar 2023 - Present",
         "pucRole": "BSc in Computer Science",
         "pucBullets": [
@@ -102,6 +108,10 @@
         "readMore": "Read more",
         "readLess": "Read less",
         "items": {
+            "dropai": {
+                "title": "Dropaí",
+                "description": "Website and management system for Dropaí, a company that runs surf championships. Besides presenting the company and its events, it handles registrations for athletes, judges and organizers, competitions with history and rankings, and online payments through the Mercado Pago gateway."
+            },
             "duxton": {
                 "title": "Duxton Website",
                 "description": "Corporate website and catalog for Duxton, a road signaling factory (road studs, raised pavement markers, lane separators and hybrid signals). The site presents the products with technical data sheets, an adhesive calculator, applications by road type and a hybrid signals page with a day and night simulation. It was also optimized for performance and to show up in search engines and AI answers."

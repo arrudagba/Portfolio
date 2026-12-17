@@ -33,7 +33,13 @@ export default function CareerTimeline() {
       period: t("freelancePeriod"),
       logo: "/assets/work/my_logo.png",
       link: "",
-      projects: [{ name: "CASCO Website", url: "https://casco.inf.puc-rio.br" }],
+      bullets: t.raw("freelanceBullets"),
+      projects: [
+        { name: "Duxton", url: "https://duxton.com.br" },
+        { name: "Dropaí", url: "https://dropai-smh.com.br" },
+        { name: "Arethusa", url: "https://arethusa.com.br" },
+        { name: "CASCO Website", url: "https://casco.inf.puc-rio.br" },
+      ],
     },
   ];
 

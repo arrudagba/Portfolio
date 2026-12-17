@@ -43,6 +43,12 @@
         "vizoRole": "Desenvolvedor Full-stack Junior",
         "freelancePeriod": "Nov 2023 - Presente",
         "freelanceRole": "Desenvolvedor de Software Freelance",
+        "freelanceBullets": [
+            "Duxton: site institucional e catálogo de produtos de uma fábrica de sinalização viária, com fichas técnicas, calculadora de cola e simulação de dia e noite",
+            "Dropaí: site e sistema de gestão de campeonatos para uma empresa de eventos de surfe, com inscrições, ranking e pagamentos pelo Mercado Pago",
+            "Arethusa: loja online de uma marca de joias, da vitrine de produtos ao checkout com gateway de pagamento",
+            "CASCO: site oficial do clube de cibersegurança da PUC-Rio, com eventos, recursos e conteúdo da comunidade"
+        ],
         "pucPeriod": "Mar 2023 - Presente",
         "pucRole": "Bacharelado em Ciência da Computação",
         "pucBullets": [
@@ -102,6 +108,10 @@
         "readMore": "Ler mais",
         "readLess": "Ler menos",
         "items": {
+            "dropai": {
+                "title": "Dropaí",
+                "description": "Site e sistema de gestão da Dropaí, empresa de campeonatos de surfe. Além de apresentar a empresa e seus eventos, cuida das inscrições de atletas, juízes e organizadores, das competições com histórico e ranking e dos pagamentos online pelo gateway do Mercado Pago."
+            },
             "duxton": {
                 "title": "Site Duxton",
                 "description": "Site institucional e catálogo da Duxton, fábrica de sinalização viária (tachas, tachões, segregadores e sinalizadores híbridos). O site apresenta os produtos com fichas técnicas, uma calculadora de cola, aplicações por tipo de via e uma página de sinalizadores híbridos com simulação de dia e noite. Também foi otimizado para performance e para aparecer em buscadores e em respostas de IA."

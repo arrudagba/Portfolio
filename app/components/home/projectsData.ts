@@ -11,6 +11,7 @@ import {
   SiMysql,
   SiFramer,
   SiGreensock,
+  SiMercadopago,
 } from "react-icons/si";
 import { TbBrandRust } from "react-icons/tb";
 import { IconType } from "react-icons";
@@ -26,7 +27,7 @@ export type Project = {
 };
 
 // The landing page is a teaser, not a catalogue.
-const HOME_PROJECT_LIMIT = 4;
+const HOME_PROJECT_LIMIT = 6;
 
 export const projects: Project[] = [
   {
@@ -43,22 +44,26 @@ export const projects: Project[] = [
     featured: true,
   },
   {
-    key: "portfolio",
+    key: "dropai",
     technologies: [
       { name: "Next.js", icon: SiNextdotjs },
       { name: "TypeScript", icon: SiTypescript },
       { name: "Tailwind", icon: SiTailwindcss },
+      { name: "Motion", icon: SiFramer },
+      { name: "Mercado Pago", icon: SiMercadopago },
     ],
-    image: "/assets/projects/portfolio.png",
-    github: "https://github.com/arrudagba/Portfolio",
+    image: "/assets/projects/dropai.jpg",
+    demo: "https://dropai-smh.com.br",
+    featured: true,
   },
     {
     key: "arethusa",
     technologies: [
       { name: "Next.js", icon: SiNextdotjs },
-      { name: "Typescript", icon: SiTypescript },
+      { name: "TypeScript", icon: SiTypescript },
       { name: "Tailwind", icon: SiTailwindcss },
       { name: "MySQL", icon: SiMysql },
+      { name: "Mercado Pago", icon: SiMercadopago },
     ],
     image: "/assets/projects/arethusa.png",
     demo: "https://arethusa.com.br/",
@@ -87,6 +92,17 @@ export const projects: Project[] = [
     image: "/assets/projects/convertkiller.png",
     demo: "https://convert-killer.vercel.app",
     github: "https://github.com/arrudagba/ConvertKiller",
+    featured: true,
+  },
+  {
+    key: "portfolio",
+    technologies: [
+      { name: "Next.js", icon: SiNextdotjs },
+      { name: "TypeScript", icon: SiTypescript },
+      { name: "Tailwind", icon: SiTailwindcss },
+    ],
+    image: "/assets/projects/portfolio.png",
+    github: "https://github.com/arrudagba/Portfolio",
     featured: true,
   },
   {
@@ -138,7 +154,7 @@ export const projects: Project[] = [
   },
 ];
 
-// Landing page grid. The slice is a hard cap: adding a fifth `featured` project
+// Landing page grid. The slice is a hard cap: adding a seventh `featured` project
 // will not silently make the section longer.
 export const featuredProjects: Project[] = projects
   .filter((p) => p.featured)
