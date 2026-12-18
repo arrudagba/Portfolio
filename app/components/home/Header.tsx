@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useId } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Sun, Moon, Menu, X } from "lucide-react";
 import Link from "next/link";
@@ -30,6 +30,12 @@ export default function Header() {
 
   const t = useTranslations('Header');
   const locale = useLocale();
+  // Each page mounts its own Header. A layoutId shared across mounts makes the
+  // new page's underline animate from where the old page measured it (in page
+  // coordinates, before Next scrolled to the top), so it flies down the page
+  // and back. Scoping the id to this instance keeps the slide between items
+  // and drops the hand-off between pages.
+  const underlineId = useId();
   const resumeHref = locale === "en" ? "/gabriel_arruda_cv.pdf" : "/gabriel_arruda_curriculo.pdf";
   const { showContent } = useLoading();
 
@@ -261,7 +267,7 @@ export default function Header() {
                       {t(item.key)}
                       {activeSection === item.hash && (
                         <motion.span
-                          layoutId="activeUnderline"
+                          layoutId={`activeUnderline-${underlineId}`}
                           className="absolute bottom-0 left-0 right-0 h-0.5"
                           style={{ background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))' }}
                           transition={
@@ -393,7 +399,7 @@ export default function Header() {
                       {t(item.key)}
                       {activeSection === item.hash && (
                         <motion.span
-                          layoutId="mobileActiveUnderline"
+                          layoutId={`mobileActiveUnderline-${underlineId}`}
                           className="block h-1 mt-2 w-16 rounded-full"
                           style={{ background: 'linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary-dark)))' }}
                         />
