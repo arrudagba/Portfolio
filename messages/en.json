@@ -27,7 +27,7 @@
     },
     "About": {
         "title": "About Me",
-        "desc1": "My name is Gabriel Arruda (aka <link>arrudagba</link>), I’m 21 years old, based in <accent>Rio de Janeiro, Brazil</accent>. I have <accent>2+ years</accent> of experience as a <accent>Full‑stack Developer</accent>, <accent>UI/UX Designer</accent> and <accent>Pentester</accent>.",
+        "desc1": "My name is Gabriel Arruda (aka <link>arrudagba</link>), I’m 21 years old, based in <accent>Rio de Janeiro, Brazil</accent>. I have <accent>3+ years</accent> of experience as a <accent>Full‑stack Developer</accent>, <accent>UI/UX Designer</accent> and <accent>Pentester</accent>.",
         "desc2": "I’m currently pursuing a degree in <bold>Computer Science</bold> in PUC-Rio and focus on building secure, well‑structured applications that balance performance, usability, and security.",
         "desc3": "My main stack includes <accent>React, Next.js, Express</accent>, and backend tools like <bold>Actix</bold> and <bold>FastAPI</bold>. I also have hands‑on experience in <bold>cybersecurity</bold> and Red Team operations.",
         "desc4": "I work at the intersection of software engineering and security — from designing interfaces and APIs to hardening systems, reviewing code, and exploring vulnerabilities — always aiming for practical, reliable solutions rather than overengineered ones.",
@@ -39,13 +39,24 @@
         "workTab": "Work",
         "educationTab": "Education",
         "present": "Present",
-        "vizoPeriod": "Sep 2025 - Present",
-        "vizoRole": "Junior Full-stack Developer",
+        "monitorPeriod": "Sep 2026 - Dec 2026",
+        "monitorRole": "Teaching Assistant, CyberOps Extension Course",
+        "monitorBullets": [
+            "Taught in-person tutoring sessions for 12 Rio de Janeiro State Military Police (PMERJ) officers in PUC-Rio's CyberOps extension course, answering questions about course content and exercises.",
+            "Built hands-on cybersecurity challenges to reinforce the course material."
+        ],
+        "vizoPeriod": "Sep 2025 - Dec 2026",
+        "vizoRole": "Full-stack Developer",
+        "vizoBullets": [
+            "Cut AI cost per camera by 87% (US$110 → US$14/month) on an AI video surveillance platform by scaling GPU pods from 5 to 45 cameras per GPU, replacing OpenCV/FFmpeg RTSP decoding with GStreamer (92% less RAM per camera and 8.5 s lower detection latency).",
+            "Reduced monthly server cost by 62% (US$376 → US$144) by consolidating DigitalOcean production from 7 to 4 droplets and building a dedicated MediaMTX streaming server load-tested with 100 concurrent cameras.",
+            "Cut a 100k-domain verification job on a brand-protection platform from ~5.8 days to 42 minutes by migrating a sequential cron pipeline to Google Cloud Tasks queues with a stateless Next.js/TypeScript worker."
+        ],
         "freelancePeriod": "Nov 2023 - Present",
         "freelanceRole": "Freelance Software Developer",
         "freelanceBullets": [
-            "Duxton: corporate website and product catalog for a road signaling factory, with technical data sheets, an adhesive calculator and a day-and-night simulation",
-            "Arethusa: online store for a jewelry brand, covering the product showcase and checkout through a payment gateway",
+            "Duxton: corporate website and product catalog for a road signaling factory, with technical data sheets, an adhesive calculator and a day-and-night simulation. Lighthouse Performance of 99–100 on desktop and 95–99 on mobile for most pages",
+            "Arethusa: online store for a jewelry brand with a 32-product catalog, covering the full sales flow from showcase to checkout with Mercado Pago payments",
             "CASCO: official website for PUC-Rio's cybersecurity club, with events, resources and community content",
             "Dropaí: website and championship management system for a surf events company, with registrations, rankings and payments via Mercado Pago"
         ],
@@ -206,7 +217,7 @@
             },
             {
                 "question": "What's your experience with UI/UX design?",
-                "answer": "I have 2+ years of experience designing user interfaces with a focus on usability and accessibility. I use tools like Figma for prototyping and design systems, and I implement responsive, modern interfaces using Tailwind CSS and Framer Motion. I believe good design is invisible—it just works."
+                "answer": "I have 3+ years of experience designing user interfaces with a focus on usability and accessibility. I use tools like Figma for prototyping and design systems, and I implement responsive, modern interfaces using Tailwind CSS and Framer Motion. I believe good design is invisible—it just works."
             },
             {
                 "question": "Are you available for collaboration?",

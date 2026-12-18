@@ -21,11 +21,20 @@ export default function CareerTimeline() {
 
   const workData: TimelineItem[] = [
     {
+      company: "PUC-Rio",
+      role: t("monitorRole"),
+      period: t("monitorPeriod"),
+      logo: "/assets/education/puc_logo.png",
+      link: "https://www.puc-rio.br/",
+      bullets: t.raw("monitorBullets"),
+    },
+    {
       company: "Vizo.dev",
       role: t("vizoRole"),
       period: t("vizoPeriod"),
       logo: "/assets/work/vizo_logo.png",
       link: "https://www.vizo.dev",
+      bullets: t.raw("vizoBullets"),
     },
     {
       company: "Freelance Path",

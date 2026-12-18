@@ -27,7 +27,7 @@
     },
     "About": {
         "title": "Sobre Mim",
-        "desc1": "Meu nome é Gabriel Arruda (aka <link>arrudagba</link>), tenho 21 anos e moro no <accent>Rio de Janeiro, Brasil</accent>. Tenho <accent>+2 anos</accent> de experiência como <accent>Desenvolvedor Full-stack</accent>, <accent>UI/UX Designer</accent> e <accent>Pentester</accent>.",
+        "desc1": "Meu nome é Gabriel Arruda (aka <link>arrudagba</link>), tenho 21 anos e moro no <accent>Rio de Janeiro, Brasil</accent>. Tenho <accent>+3 anos</accent> de experiência como <accent>Desenvolvedor Full-stack</accent>, <accent>UI/UX Designer</accent> e <accent>Pentester</accent>.",
         "desc2": "Atualmente estou cursando graduação em <bold>Ciência da Computação</bold> na PUC-Rio e meu foco é construir aplicações seguras e bem estruturadas que equilibrem usabilidade, segurança e desempenho.",
         "desc3": "Minha stack principal inclui <accent>React, Next.js, Node.js</accent>, e ferramentas de backend como <bold>Actix</bold> e <bold>FastAPI</bold>. Também tenho experiência prática em <bold>segurança cibernética</bold> e operações de Red Team.",
         "desc4": "Trabalho na interseção entre engenharia de software e segurança — desde o design de interfaces e APIs até o fortalecimento de sistemas, revisão de código e exploração de vulnerabilidades — sempre buscando soluções práticas e confiáveis em vez de engenharia excessiva.",
@@ -39,13 +39,24 @@
         "workTab": "Trabalho",
         "educationTab": "Educação",
         "present": "Presente",
-        "vizoPeriod": "Set 2025 - Presente",
-        "vizoRole": "Desenvolvedor Full-stack Junior",
+        "monitorPeriod": "Set 2026 - Dez 2026",
+        "monitorRole": "Monitor, Curso de Extensão CyberOps",
+        "monitorBullets": [
+            "Ministrei monitorias presenciais para 12 policiais da Polícia Militar do Estado do Rio de Janeiro (PMERJ) no curso de extensão CyberOps da PUC-Rio, tirando dúvidas sobre o conteúdo e os exercícios do curso.",
+            "Criei desafios práticos de cibersegurança para reforçar o conteúdo do curso."
+        ],
+        "vizoPeriod": "Set 2025 - Dez 2026",
+        "vizoRole": "Desenvolvedor Full-stack",
+        "vizoBullets": [
+            "Reduzi em 87% o custo de IA por câmera (US$110 → US$14/mês) em uma plataforma de videomonitoramento com IA, escalando os pods de GPU de 5 para 45 câmeras por GPU e trocando a decodificação RTSP com OpenCV/FFmpeg por GStreamer (92% menos RAM por câmera e 8,5 s a menos de latência de detecção).",
+            "Reduzi em 62% o custo mensal de servidores (US$376 → US$144) consolidando a produção na DigitalOcean de 7 para 4 droplets e criando um servidor de streaming dedicado com MediaMTX, testado com carga de 100 câmeras simultâneas.",
+            "Reduzi um job de verificação de 100 mil domínios em uma plataforma de proteção de marca de ~5,8 dias para 42 minutos, migrando um pipeline sequencial em cron para filas do Google Cloud Tasks com um worker stateless em Next.js/TypeScript."
+        ],
         "freelancePeriod": "Nov 2023 - Presente",
         "freelanceRole": "Desenvolvedor de Software Freelance",
         "freelanceBullets": [
-            "Duxton: site institucional e catálogo de produtos de uma fábrica de sinalização viária, com fichas técnicas, calculadora de cola e simulação de dia e noite",
-            "Arethusa: loja online de uma marca de joias, da vitrine de produtos ao checkout com gateway de pagamento",
+            "Duxton: site institucional e catálogo de produtos de uma fábrica de sinalização viária, com fichas técnicas, calculadora de cola e simulação de dia e noite. Lighthouse Performance de 99–100 no desktop e 95–99 no mobile na maioria das páginas",
+            "Arethusa: loja online de uma marca de joias com catálogo de 32 produtos, cobrindo todo o fluxo de venda, da vitrine ao checkout com pagamentos pelo Mercado Pago",
             "CASCO: site oficial do clube de cibersegurança da PUC-Rio, com eventos, recursos e conteúdo da comunidade",
             "Dropaí: site e sistema de gestão de campeonatos para uma empresa de eventos de surfe, com inscrições, ranking e pagamentos pelo Mercado Pago"
         ],
@@ -206,7 +217,7 @@
             },
             {
                 "question": "Qual é a sua experiência com design UI/UX?",
-                "answer": "Tenho +2 anos de experiência projetando interfaces de usuário com foco em usabilidade e acessibilidade. Uso ferramentas como Figma para prototipagem e design systems, e implemento interfaces responsivas e modernas usando Tailwind CSS e Framer Motion. Acredito que um bom design é invisível—ele simplesmente funciona."
+                "answer": "Tenho +3 anos de experiência projetando interfaces de usuário com foco em usabilidade e acessibilidade. Uso ferramentas como Figma para prototipagem e design systems, e implemento interfaces responsivas e modernas usando Tailwind CSS e Framer Motion. Acredito que um bom design é invisível—ele simplesmente funciona."
             },
             {
                 "question": "Você está disponível para colaboração?",

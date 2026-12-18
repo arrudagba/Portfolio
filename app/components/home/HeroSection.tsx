@@ -259,7 +259,7 @@ export default function HeroSection() {
             transition={{ duration: 0.8, delay: 0.3 }}
             className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 gap-y-8 sm:gap-8 lg:gap-12 mt-[50px]"
           >
-            <Stat value={2} suffix="+" label={t('stats.years')} start={showContent} />
+            <Stat value={3} suffix="+" label={t('stats.years')} start={showContent} />
             <Stat value={7} label={t('stats.projects')} start={showContent} />
             <Stat value={20} suffix="+" label={t('stats.skills')} start={showContent} />
             <Stat value={100} suffix="%" label={t('stats.satisfaction')} start={showContent} />
